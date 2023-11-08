@@ -1,0 +1,794 @@
+﻿###############################################################################
+#
+# IAR ELF Linker V8.30.2.160/W32 for ARM                  25/Sep/2023  14:28:22
+# Copyright 2007-2018 IAR Systems AB.
+#
+#    Output file  =  
+#        D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Exe\app.out
+#    Map file     =  
+#        D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\List\app.map
+#    Command line =  
+#        -f C:\Users\CHANGK~1.LEE\AppData\Local\Temp\EW7615.tmp
+#        ("D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_dma.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_gpio.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_led.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_port_init.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_pwr.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_scu.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_startup_iar.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_system.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_system_setting.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_timer.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_uart.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_usart1n.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\a31t21x_wdt.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\debug.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\i2c.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\led_driver.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\main.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\register_map.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\self_test.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\touch_config.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_clock_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_interrupt_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_lib_common_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_pc5555_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_pc_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_pcAAAA_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_ram_iar_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_ram_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_registers_iar_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_rom_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_stack_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\ul60730_touch_V01.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\user_function.o"
+#        "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj\user_timer.o"
+#        --no_out_extension -o "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Exe\app.out"
+#        --map "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\List\app.map"
+#        --config "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\..\..\..\toolchain\iar\config\linker\ABOV\UL60730_A31T216_230401.icf"
+#        --semihosting "D:\SVN_KOREA\가전-국내\1_가전 Touch Base
+#        Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home
+#        Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\code_app\library\touch_V106_IAR83_230925.a"
+#        --entry __iar_program_start --vfe --utf8_text_in --text_out utf8)
+#
+###############################################################################
+
+*******************************************************************************
+*** RUNTIME MODEL ATTRIBUTES
+***
+
+CppFlavor       = *
+__SystemLibrary = DLib
+__dlib_version  = 6
+
+
+*******************************************************************************
+*** HEAP SELECTION
+***
+
+The basic heap was selected because no calls to memory allocation
+functions were found in the application outside of system library
+functions, and there are calls to deallocation functions in the
+application.
+
+
+*******************************************************************************
+*** PLACEMENT SUMMARY
+***
+
+"A0":  place at 0x0 { ro section .intvec };
+"P1":  place in [from 0x0 to 0x1'9fff] |
+                [from 0x1'b000 to 0x2'4fff] |
+                [from 0x2'6000 to 0x3'bfff] { ro };
+"P2":  place in [from 0x3'c000 to 0x3'efff] { ro object UL60730_*.o };
+"A1":  place at 0x1'aaa8 { ro section PCAAAA };
+"A2":  place at 0x2'5554 { ro section PC5555 };
+define block HEAP with size = 0M, alignment = 8 { };
+"P4":  place in [from 0x2000'0400 to 0x2000'3fff] { rw, block HEAP };
+"P5":  place in [from 0x2000'0000 to 0x2000'03ff] { rw object ul60730_*.o };
+define block CSTACK with size = 1K, alignment = 8 { };
+"A3":  place at 0x2000'3c00 { block CSTACK };
+initialize by copy { rw };
+
+No sections matched the following patterns:
+
+  ro section application_specific_ro  in "P3|P6"
+  rw section application_specific_rw  in "P3|P6"
+
+
+  Section            Kind         Address    Size  Object
+  -------            ----         -------    ----  ------
+"A0":                                        0xc0
+  .intvec            ro code          0x0    0xc0  a31t21x_startup_iar.o [1]
+                                   - 0xc0    0xc0
+
+"P1":                                      0x49e5
+  .text              ro code         0xc0  0x1868  touch_lib.o [5]
+  .text              ro code       0x1928   0x220  a31t21x_gpio.o [1]
+  .text              ro code       0x1b48   0x344  user_timer.o [1]
+  .text              ro code       0x1e8c    0xe0  I32DivModFast.o [3]
+  .text              ro code       0x1f6c     0x8  abs.o [2]
+  .text              ro code       0x1f74     0x2  IntDivZer.o [3]
+  .text              ro code       0x1f76     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x1f78   0x680  a31t21x_uart.o [1]
+  .text              ro code       0x25f8    0x4e  ABImemset.o [3]
+  .text              ro code       0x2646     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x2648    0x74  a31t21x_dma.o [1]
+  .text              ro code       0x26bc   0x630  debug.o [1]
+  .text              ro code       0x2cec   0x598  touch_config.o [1]
+  .text              ro code       0x3284   0x3a0  a31t21x_scu.o [1]
+  .text              ro code       0x3624   0x370  main.o [1]
+  .text              ro code       0x3994   0x2a4  a31t21x_wdt.o [1]
+  .text              ro code       0x3c38     0x8  a31t21x_port_init.o [1]
+  .text              ro code       0x3c40    0x4c  a31t21x_system_setting.o [1]
+  .text              ro code       0x3c8c   0x286  self_test.o [1]
+  .text              ro code       0x3f12     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x3f14   0x2e8  user_function.o [1]
+  .text              ro code       0x41fc   0x320  a31t21x_usart1n.o [1]
+  .text              ro code       0x451c   0x1e2  lz77_init.o [3]
+  .text              ro code       0x46fe     0xa  abort.o [2]
+  .text              ro code       0x4708    0x14  exit.o [4]
+  .text              ro code       0x471c   0x11a  a31t21x_timer.o [1]
+  .text              ro code       0x4836     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4838    0x54  a31t21x_led.o [1]
+  .text              ro code       0x488c    0x40  a31t21x_system.o [1]
+  .text              ro code       0x48cc    0x3c  zero_init3.o [3]
+  .text              ro code       0x4908    0x28  data_init.o [3]
+  .text              ro code       0x4930    0x24  a31t21x_pwr.o [1]
+  .iar.init_table    const         0x4954    0x34  - Linker created -
+  .text              ro code       0x4988    0x1e  cmain.o [3]
+  .text              ro code       0x49a6     0x4  low_level_init.o [2]
+  .text              ro code       0x49aa     0x8  exit.o [2]
+  .text              ro code       0x49b2     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x49b4     0xa  cexit.o [3]
+  .text              ro code       0x49be     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x49c0    0x1c  a31t21x_startup_iar.o [1]
+  .text              ro code       0x49dc    0x1c  a31t21x_startup_iar.o [1]
+  .text              ro code       0x49f8    0x10  a31t21x_startup_iar.o [1]
+  .rodata            const         0x4a08     0xc  main.o [1]
+  .text              ro code       0x4a14     0xc  cstartup_M.o [3]
+  .text              ro code       0x4a20     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a22     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a24     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a26     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a28     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a2a     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a2c     0x2  a31t21x_startup_iar.o [1]
+  .text              ro code       0x4a2e     0x2  a31t21x_startup_iar.o [1]
+  .rodata            const         0x4a30     0x0  zero_init3.o [3]
+  .rodata            const         0x4a30     0x0  lz77_init.o [3]
+  Initializer bytes  const         0x4a30    0x75  <for P4 s0>
+                                 - 0x4aa5  0x49e5
+
+"A1":                                         0x6
+  PCAAAA             ro code     0x1'aaa8     0x6  ul60730_pcAAAA_V01.o [1]
+                               - 0x1'aaae     0x6
+
+"A2":                                         0x6
+  PC5555             ro code     0x2'5554     0x6  ul60730_pc5555_V01.o [1]
+                               - 0x2'555a     0x6
+
+"P2":                                      0x2ce0
+  .text              ro code     0x3'c000  0x1854  ul60730_touch_V01.o [1]
+  .text              ro code     0x3'd854   0x544  ul60730_interrupt_V01.o [1]
+  .text              ro code     0x3'dd98   0x4e8  ul60730_clock_V01.o [1]
+  .rodata            const       0x3'e280   0x400  ul60730_rom_V01.o [1]
+  .text              ro code     0x3'e680   0x2e8  ul60730_registers_iar_V01.o [1]
+  .text              ro code     0x3'e968   0x158  ul60730_pc_V01.o [1]
+  .text              ro code     0x3'eac0    0xe4  ul60730_rom_V01.o [1]
+  .text              ro code     0x3'eba4    0x94  ul60730_ram_iar_V01.o [1]
+  .text              ro code     0x3'ec38    0x64  ul60730_ram_V01.o [1]
+  .text              ro code     0x3'ec9c    0x44  ul60730_stack_V01.o [1]
+                               - 0x3'ece0  0x2ce0
+
+Absolute sections:                            0x4
+  .rodata            const       0x3'fffc     0x4  self_test.o [1]
+                               - 0x4'0000     0x4
+
+"P5":                                       0x3a4
+  .bss               zero     0x2000'0000   0x3a4  ul60730_lib_common_V01.o [1]
+                            - 0x2000'03a4   0x3a4
+
+"P4", part 1 of 2:                          0x5bc
+  P4 s0                       0x2000'0400   0x5bc  <Init block>
+    .data            inited   0x2000'0400   0x540  touch_config.o [1]
+    .data            inited   0x2000'0940    0x4c  touch_config.o [1]
+    .data            inited   0x2000'098c    0x30  user_function.o [1]
+                            - 0x2000'09bc   0x5bc
+
+"P4", part 2 of 2:                          0x688
+  .bss               zero     0x2000'09bc   0x138  debug.o [1]
+  .bss               zero     0x2000'0af4    0xdc  touch_lib.o [5]
+  .bss               zero     0x2000'0bd0    0x58  touch_lib.o [5]
+  .bss               zero     0x2000'0c28    0x50  a31t21x_uart.o [1]
+  .bss               zero     0x2000'0c78    0x50  a31t21x_usart1n.o [1]
+  .bss               zero     0x2000'0cc8    0x48  a31t21x_timer.o [1]
+  .bss               zero     0x2000'0d10    0x3c  user_function.o [1]
+  .bss               zero     0x2000'0d4c    0x38  touch_config.o [1]
+  .bss               zero     0x2000'0d84    0x30  a31t21x_gpio.o [1]
+  .bss               zero     0x2000'0db4    0x1c  a31t21x_scu.o [1]
+  .bss               zero     0x2000'0dd0    0x1c  debug.o [1]
+  .bss               zero     0x2000'0dec    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0e08    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0e24    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0e40    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0e5c    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0e78    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0e94    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0eb0    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0ecc    0x1c  touch_config.o [1]
+  .bss               zero     0x2000'0ee8    0x10  a31t21x_wdt.o [1]
+  .bss               zero     0x2000'0ef8    0x10  touch_config.o [1]
+  .bss               zero     0x2000'0f08    0x10  touch_config.o [1]
+  .bss               zero     0x2000'0f18    0x10  touch_config.o [1]
+  .bss               zero     0x2000'0f28    0x10  touch_config.o [1]
+  .bss               zero     0x2000'0f38    0x10  touch_config.o [1]
+  .bss               zero     0x2000'0f48    0x10  touch_config.o [1]
+  .bss               zero     0x2000'0f58     0xc  debug.o [1]
+  .bss               zero     0x2000'0f64     0x8  a31t21x_led.o [1]
+  .bss               zero     0x2000'0f6c     0x8  a31t21x_pwr.o [1]
+  .bss               zero     0x2000'0f74     0x8  debug.o [1]
+  .bss               zero     0x2000'0f7c     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0f84     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0f8c     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0f94     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0f9c     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fa4     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fac     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fb4     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fbc     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fc4     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fcc     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fd4     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fdc     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fe4     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0fec     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0ff4     0x8  touch_config.o [1]
+  .bss               zero     0x2000'0ffc     0x4  a31t21x_system.o [1]
+  .bss               zero     0x2000'1000     0x4  a31t21x_system.o [1]
+  .bss               zero     0x2000'1004     0x4  a31t21x_system.o [1]
+  .bss               zero     0x2000'1008     0x4  user_timer.o [1]
+  .bss               zero     0x2000'100c     0x4  user_timer.o [1]
+  .bss               zero     0x2000'1010     0x4  user_timer.o [1]
+  .bss               zero     0x2000'1014     0x4  user_timer.o [1]
+  .bss               zero     0x2000'1018     0x4  user_timer.o [1]
+  .bss               zero     0x2000'101c     0x4  user_timer.o [1]
+  .bss               zero     0x2000'1020     0x4  user_timer.o [1]
+  .bss               zero     0x2000'1024     0x4  user_timer.o [1]
+  .bss               zero     0x2000'1028     0x4  user_timer.o [1]
+  .bss               zero     0x2000'102c     0x4  touch_lib.o [5]
+  .bss               zero     0x2000'1030     0x4  touch_lib.o [5]
+  .bss               zero     0x2000'1034     0x4  touch_lib.o [5]
+  .bss               zero     0x2000'1038     0x2  main.o [1]
+  .bss               zero     0x2000'103a     0x2  user_timer.o [1]
+  .bss               zero     0x2000'103c     0x2  user_timer.o [1]
+  .bss               zero     0x2000'103e     0x1  a31t21x_wdt.o [1]
+  .bss               zero     0x2000'103f     0x1  debug.o [1]
+  .bss               zero     0x2000'1040     0x1  debug.o [1]
+  .bss               zero     0x2000'1041     0x1  debug.o [1]
+  .bss               zero     0x2000'1042     0x1  debug.o [1]
+  .bss               zero     0x2000'1043     0x1  debug.o [1]
+                            - 0x2000'1044   0x688
+
+"A3":                                       0x400
+  CSTACK                      0x2000'3c00   0x400  <Block>
+    CSTACK           uninit   0x2000'3c00   0x400  <Block tail>
+                            - 0x2000'4000   0x400
+
+Unused ranges:
+
+         From           To      Size
+         ----           --      ----
+       0x4aa5     0x1'9fff  0x1'555b
+     0x1'b000     0x2'4fff    0xa000
+     0x2'6000     0x3'bfff  0x1'6000
+     0x3'ece0     0x3'efff     0x320
+  0x2000'03a4  0x2000'03ff      0x5c
+  0x2000'1044  0x2000'3bff    0x2bbc
+
+
+*******************************************************************************
+*** INIT TABLE
+***
+
+          Address      Size
+          -------      ----
+Zero (__iar_zero_init3)
+    2 destination ranges, total size 0xa2c:
+          0x2000'0000  0x3a4
+          0x2000'09bc  0x688
+
+Copy/lz77 (__iar_lz77_init3)
+    1 source range, total size 0x75 (7% of destination):
+               0x4a30   0x75
+    1 destination range, total size 0x5bc:
+          0x2000'0400  0x5bc
+
+
+
+*******************************************************************************
+*** MODULE SUMMARY
+***
+
+    Module                       ro code  ro data  rw data  ro data
+                                                             (abs)
+    ------                       -------  -------  -------  -------
+command line/config:
+    ---------------------------------------------------------------
+    Total:
+
+D:\SVN_KOREA\가전-국내\1_가전 Touch Base Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj: [1]
+    a31t21x_dma.o                    116
+    a31t21x_gpio.o                   544                48
+    a31t21x_led.o                     84                 8
+    a31t21x_port_init.o                8
+    a31t21x_pwr.o                     36                 8
+    a31t21x_scu.o                    928                28
+    a31t21x_startup_iar.o            292
+    a31t21x_system.o                  64                12
+    a31t21x_system_setting.o          76
+    a31t21x_timer.o                  282                72
+    a31t21x_uart.o                 1 664                80
+    a31t21x_usart1n.o                800                80
+    a31t21x_wdt.o                    676                17
+    debug.o                        1 584               365
+    main.o                           880       12        2
+    self_test.o                      646                          4
+    touch_config.o                 1 432      113    1 952
+    ul60730_clock_V01.o            1 256
+    ul60730_interrupt_V01.o        1 348
+    ul60730_lib_common_V01.o                           932
+    ul60730_pc5555_V01.o               6
+    ul60730_pcAAAA_V01.o               6
+    ul60730_pc_V01.o                 344
+    ul60730_ram_V01.o                100
+    ul60730_ram_iar_V01.o            148
+    ul60730_registers_iar_V01.o      744
+    ul60730_rom_V01.o                228    1 024
+    ul60730_stack_V01.o               68
+    ul60730_touch_V01.o            6 228
+    user_function.o                  744        4      108
+    user_timer.o                     836                40
+    ---------------------------------------------------------------
+    Total:                        22 168    1 153    3 752        4
+
+dl6M_tln.a: [2]
+    abort.o                           10
+    abs.o                              8
+    exit.o                             8
+    low_level_init.o                   4
+    ---------------------------------------------------------------
+    Total:                            30
+
+rt6M_tl.a: [3]
+    ABImemset.o                       78
+    I32DivModFast.o                  224
+    IntDivZer.o                        2
+    cexit.o                           10
+    cmain.o                           30
+    cstartup_M.o                      12
+    data_init.o                       40
+    lz77_init.o                      482
+    zero_init3.o                      60
+    ---------------------------------------------------------------
+    Total:                           938
+
+shb_l.a: [4]
+    exit.o                            20
+    ---------------------------------------------------------------
+    Total:                            20
+
+touch_V106_IAR83_230925.a: [5]
+    touch_lib.o                    6 248               320
+    ---------------------------------------------------------------
+    Total:                         6 248               320
+
+    Linker created                             52    1 024
+-------------------------------------------------------------------
+    Grand Total:                  29 404    1 205    5 096        4
+
+
+*******************************************************************************
+*** ENTRY LIST
+***
+
+Entry                       Address   Size  Type      Object
+-----                       -------   ----  ----      ------
+.iar.init_table$$Base        0x4954          --   Gb  - Linker created -
+.iar.init_table$$Limit       0x4988          --   Gb  - Linker created -
+?main                        0x4989         Code  Gb  cmain.o [3]
+CSTACK$$Base            0x2000'3c00          --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'4000          --   Gb  - Linker created -
+Change_SysClock              0x36df   0x80  Code  Gb  main.o [1]
+DBG_Do_Task                  0x2b59  0x16c  Code  Gb  debug.o [1]
+DBG_Do_Task::stStep     0x2000'1043    0x1  Data  Lc  debug.o [1]
+DBG_Init_UART                0x271f   0x70  Code  Gb  debug.o [1]
+DBG_Init_UART_Param          0x278f   0x54  Code  Gb  debug.o [1]
+DBG_Init_Variable            0x289d   0x10  Code  Gb  debug.o [1]
+DBG_RX_Check                 0x2821   0x7c  Code  Gb  debug.o [1]
+DBG_Send_Data                0x294d  0x204  Code  Gb  debug.o [1]
+DBG_Set_Baudrate             0x270f   0x10  Code  Gb  debug.o [1]
+DMA_REG                      0x2649    0xc  Code  Lc  a31t21x_dma.o [1]
+GPIOAB_IRQHandler            0x1b15   0x10  Code  Gb  a31t21x_gpio.o [1]
+GPIOCD_IRQHandler            0x1b25   0x10  Code  Gb  a31t21x_gpio.o [1]
+GPIOE_IRQHandler             0x1b35    0xa  Code  Gb  a31t21x_gpio.o [1]
+GPIOF_IRQHandler             0x1b3f    0xa  Code  Gb  a31t21x_gpio.o [1]
+GPIO_Handler                 0x1a99   0x76  Code  Lc  a31t21x_gpio.o [1]
+GPIO_REG                     0x1929    0xe  Code  Lc  a31t21x_gpio.o [1]
+GPIO_REG                   0x3'c051    0xe  Code  Lc  ul60730_touch_V01.o [1]
+HAL_DMA_Start                0x2655   0x5e  Code  Gb  a31t21x_dma.o [1]
+HAL_GPIO_Init                0x1937   0x86  Code  Gb  a31t21x_gpio.o [1]
+HAL_GPIO_SetFunction         0x1a05   0x3c  Code  Gb  a31t21x_gpio.o [1]
+HAL_GPIO_SetMode             0x19c1   0x44  Code  Gb  a31t21x_gpio.o [1]
+HAL_GPIO_SetPull             0x1a41   0x3c  Code  Gb  a31t21x_gpio.o [1]
+HAL_SCU_SetPLLConfig         0x34a5   0xe8  Code  Gb  a31t21x_scu.o [1]
+HAL_SCU_UpdateMainClock
+                             0x3441   0x44  Code  Gb  a31t21x_scu.o [1]
+HAL_UART_Deinit              0x2225   0x58  Code  Gb  a31t21x_uart.o [1]
+HAL_UART_Init                0x210d  0x118  Code  Gb  a31t21x_uart.o [1]
+HAL_UART_Receive             0x2381   0xf8  Code  Gb  a31t21x_uart.o [1]
+HAL_UART_Transmit            0x2295   0xe4  Code  Gb  a31t21x_uart.o [1]
+HAL_WDT_ClearStatus          0x3b9f   0x1a  Code  Gb  a31t21x_wdt.o [1]
+HAL_WDT_Feed                 0x3b6d   0x32  Code  Gb  a31t21x_wdt.o [1]
+HAL_WDT_Init                 0x3af3   0x20  Code  Gb  a31t21x_wdt.o [1]
+HAL_WDT_Start                0x3b13   0x5a  Code  Gb  a31t21x_wdt.o [1]
+Hexstr_To_Binary             0x27e3   0x3e  Code  Gb  debug.o [1]
+InStream_Read                0x4531   0x24  Code  Lc  lz77_init.o [3]
+InStream_StepRegion          0x451d   0x14  Code  Lc  lz77_init.o [3]
+Init_Touch                   0x2fa9   0x52  Code  Gb  touch_config.o [1]
+Init_User_Function           0x375f   0x64  Code  Gb  main.o [1]
+LED_IRQHandler               0x4885    0x8  Code  Gb  a31t21x_led.o [1]
+LED_IRQHandlerC              0x4839   0x42  Code  Lc  a31t21x_led.o [1]
+LVI_IRQHandler               0x4931   0x18  Code  Gb  a31t21x_pwr.o [1]
+Library_Data_Assign          0x2d0d   0xa2  Code  Gb  touch_config.o [1]
+Make_Packet_Byte             0x28ad   0x24  Code  Gb  debug.o [1]
+Make_Packet_Word             0x28d1   0x54  Code  Gb  debug.o [1]
+OutStream_Write              0x4555   0x42  Code  Lc  lz77_init.o [3]
+Port_Init                    0x3c39    0x8  Code  Gb  a31t21x_port_init.o [1]
+Region$$Table$$Base          0x4954          --   Gb  - Linker created -
+Region$$Table$$Limit         0x4988          --   Gb  - Linker created -
+SCU_ClockEnable              0x32f1  0x150  Code  Lc  a31t21x_scu.o [1]
+SCU_FlashLatencySet          0x3285   0x6c  Code  Lc  a31t21x_scu.o [1]
+SYSCLKFAIL_IRQHandler        0x35cd   0x50  Code  Gb  a31t21x_scu.o [1]
+Set_TS_IO                      0xf9  0x364  Code  Gb  touch_lib.o [5]
+Set_Touch_Config             0x2daf  0x1ce  Code  Gb  touch_config.o [1]
+SysTick_Config               0x36af   0x30  Code  Lc  main.o [1]
+SysTick_Config             0x3'dec5   0x30  Code  Lc  ul60730_clock_V01.o [1]
+SysTick_Config             0x3'd981   0x30  Code  Lc  ul60730_interrupt_V01.o [1]
+SysTick_Handler              0x1b77   0x20  Code  Gb  user_timer.o [1]
+SystemCoreClock         0x2000'0ffc    0x4  Data  Gb  a31t21x_system.o [1]
+SystemDelayCount        0x2000'1004    0x4  Data  Gb  a31t21x_system.o [1]
+SystemInit                   0x488d   0x28  Code  Gb  a31t21x_system.o [1]
+SystemPeriClock         0x2000'1000    0x4  Data  Gb  a31t21x_system.o [1]
+System_Setting_Config        0x3c41   0x4c  Code  Gb  a31t21x_system_setting.o [1]
+TIMER10_IRQHandler           0x47dd   0x1e  Code  Gb  a31t21x_timer.o [1]
+TIMER11_IRQHandler           0x4805    0xa  Code  Gb  a31t21x_timer.o [1]
+TIMER12_IRQHandler           0x480f    0xa  Code  Gb  a31t21x_timer.o [1]
+TIMER13_IRQHandler           0x4819    0xa  Code  Gb  a31t21x_timer.o [1]
+TIMER20_IRQHandler           0x4823    0xa  Code  Gb  a31t21x_timer.o [1]
+TIMER21_IRQHandler           0x482d    0xa  Code  Gb  a31t21x_timer.o [1]
+TIMER_IRQHandler             0x4759   0x84  Code  Lc  a31t21x_timer.o [1]
+TIMER_REG                    0x471d   0x32  Code  Lc  a31t21x_timer.o [1]
+TOUCH_IRQHandler             0x3061  0x1e8  Code  Gb  touch_config.o [1]
+TS_CH_CFG               0x2000'0400  0x540  Data  Gb  touch_config.o [1]
+TS_COM_CFG              0x2000'0940   0x4c  Data  Gb  touch_config.o [1]
+Touch_Config_Mode             0x7c9  0x3e4  Code  Gb  touch_lib.o [5]
+Touch_Disicion_Key           0x12cd  0x2f8  Code  Gb  touch_lib.o [5]
+Touch_Do_Task                0x15c9  0x346  Code  Gb  touch_lib.o [5]
+Touch_Freq_Sel               0x3f15  0x1ca  Code  Gb  user_function.o [1]
+Touch_Get_Single_CH           0x685   0x8c  Code  Gb  touch_lib.o [5]
+Touch_Init_Base               0xbb5  0x188  Code  Gb  touch_lib.o [5]
+Touch_Init_Register           0x587   0xf6  Code  Gb  touch_lib.o [5]
+Touch_Init_Variable           0x4c5   0xc2  Code  Gb  touch_lib.o [5]
+Touch_Key_Scenario           0x40df  0x116  Code  Gb  user_function.o [1]
+Touch_Make_Data              0x119d  0x12a  Code  Gb  touch_lib.o [5]
+Touch_Ref_Compen             0x1009  0x194  Code  Gb  touch_lib.o [5]
+Touch_Set_Shield              0x45d   0x68  Code  Gb  touch_lib.o [5]
+Touch_Start_Touch             0x71d   0x56  Code  Gb  touch_lib.o [5]
+Touch_Update_Base             0xd45  0x2be  Code  Gb  touch_lib.o [5]
+UART0_IRQHandler             0x25e5    0xa  Code  Gb  a31t21x_uart.o [1]
+UART1_IRQHandler             0x25ef    0xa  Code  Gb  a31t21x_uart.o [1]
+UART_Configure               0x2067   0xa6  Code  Lc  a31t21x_uart.o [1]
+UART_IRQHandler              0x2495  0x14a  Code  Lc  a31t21x_uart.o [1]
+UART_IRQ_NUM                 0x2061    0x6  Code  Lc  a31t21x_uart.o [1]
+UART_REG                     0x2053    0xe  Code  Lc  a31t21x_uart.o [1]
+UL60730_CRC32Gen           0x3'eac1   0x26  Code  Gb  ul60730_rom_V01.o [1]
+UL60730_CRC32Tab           0x3'e280  0x400  Data  Gb  ul60730_rom_V01.o [1]
+UL60730_CheckCRC32_run     0x3'eae7    0xe  Code  Gb  ul60730_rom_V01.o [1]
+UL60730_GPIO_SetFunction
+                           0x3'c0b9   0x3c  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_GPIO_SetMode       0x3'c0f5   0x44  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_SYSTICK_ISR        0x3'dc4d   0x1a  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_Set_TS_IO          0x3'c139  0x476  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_TIMER10_ISR        0x3'dc67   0x36  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_TOUCH_ISR          0x3'c05f   0x3e  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_backup_touch_setting
+                           0x3'c5af  0x176  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_checksum           0x3'fffc    0x4  Data  Gb  self_test.o [1]
+UL60730_clock_check_back_up
+                           0x3'def5   0x5c  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_check_retore
+                           0x3'df51   0x90  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_monitor_bist
+                           0x3'e1b9   0x98  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_monitor_post
+                           0x3'e11d   0x98  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_systick_start
+                           0x3'e06f   0x44  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_systick_stop
+                           0x3'e0b3    0x8  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_timer10_reg_set
+                           0x3'dfe5   0x8a  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_timer10_start
+                           0x3'e0c1    0xe  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_clock_timer10_stop
+                           0x3'e0d5    0xc  Code  Gb  ul60730_clock_V01.o [1]
+UL60730_g               0x2000'0000  0x3a4  Data  Gb  ul60730_lib_common_V01.o [1]
+UL60730_interrupt_bist     0x3'dd0d   0x64  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_interrupt_check_back_up
+                           0x3'd9b1   0x5c  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_interrupt_check_retore
+                           0x3'da0d   0x90  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_interrupt_post     0x3'dca1   0x64  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_pc5555             0x2'5555    0x6  Code  Gb  ul60730_pc5555_V01.o [1]
+UL60730_pcAAAA             0x1'aaa9    0x6  Code  Gb  ul60730_pcAAAA_V01.o [1]
+UL60730_pc_bist            0x3'ea35   0x4a  Code  Gb  ul60730_pc_V01.o [1]
+UL60730_pc_post            0x3'e9eb   0x4a  Code  Gb  ul60730_pc_V01.o [1]
+UL60730_pc_wdt_set         0x3'e969   0x70  Code  Gb  ul60730_pc_V01.o [1]
+UL60730_pc_wdt_stop        0x3'e9d9   0x12  Code  Gb  ul60730_pc_V01.o [1]
+UL60730_ram_bist           0x3'ec65   0x2e  Code  Gb  ul60730_ram_V01.o [1]
+UL60730_ram_marchC_check
+                           0x3'eba5         Code  Gb  ul60730_ram_iar_V01.o [1]
+UL60730_ram_post           0x3'ec39   0x2c  Code  Gb  ul60730_ram_V01.o [1]
+UL60730_register_bist      0x3'e83d         Code  Gb  ul60730_registers_iar_V01.o [1]
+UL60730_register_post      0x3'e681         Code  Gb  ul60730_registers_iar_V01.o [1]
+UL60730_restore_touch_setting
+                           0x3'c7a9  0x176  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_rom_bist           0x3'eb33   0x5c  Code  Gb  ul60730_rom_V01.o [1]
+UL60730_rom_post           0x3'eaf5   0x3e  Code  Gb  ul60730_rom_V01.o [1]
+UL60730_selfTest_BIST        0x3dcd  0x12c  Code  Gb  self_test.o [1]
+UL60730_selfTest_POST        0x3ca1  0x12c  Code  Gb  self_test.o [1]
+UL60730_selfTest_fail        0x3f05    0xe  Code  Gb  self_test.o [1]
+UL60730_stack_bist         0x3'ecaf   0x24  Code  Gb  ul60730_stack_V01.o [1]
+UL60730_stack_post         0x3'ec9d   0x12  Code  Gb  ul60730_stack_V01.o [1]
+UL60730_systick_cnt_check
+                           0x3'db31   0x24  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_systick_start      0x3'dbc9   0x46  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_systick_stop       0x3'dc15    0x8  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_timer10_cnt_check
+                           0x3'db5d   0x46  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_timer10_reg_set
+                           0x3'daa1   0x90  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_timer10_start      0x3'dc21    0xe  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_timer10_stop       0x3'dc3d    0xc  Code  Gb  ul60730_interrupt_V01.o [1]
+UL60730_touch_ch_bist      0x3'd12d  0x1cc  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_touch_ch_post      0x3'cf31  0x1b0  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_touch_ip_bist      0x3'cc75  0x266  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_touch_ip_post      0x3'c9b9  0x266  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_touch_reg_bist     0x3'd5f9  0x202  Code  Gb  ul60730_touch_V01.o [1]
+UL60730_touch_reg_post     0x3'd34d  0x25a  Code  Gb  ul60730_touch_V01.o [1]
+USART10_IRQHandler           0x4509    0xa  Code  Gb  a31t21x_usart1n.o [1]
+USART11_IRQHandler           0x4513    0xa  Code  Gb  a31t21x_usart1n.o [1]
+USART_IRQHandler             0x4219  0x2e8  Code  Lc  a31t21x_usart1n.o [1]
+USART_REG                    0x41fd    0xe  Code  Lc  a31t21x_usart1n.o [1]
+USART_StatusCheck            0x420b    0x8  Code  Lc  a31t21x_usart1n.o [1]
+UT_Check_Expire              0x1cd1  0x144  Code  Lc  user_timer.o [1]
+UT_Clear_Timer               0x1c23   0x82  Code  Gb  user_timer.o [1]
+UT_Get_Status                0x1c1d    0x6  Code  Gb  user_timer.o [1]
+UT_Is_Expired                0x1e19   0x48  Code  Gb  user_timer.o [1]
+UT_Run_Timer                 0x1b49   0x2e  Code  Gb  user_timer.o [1]
+UT_Set_Timer                 0x1b97   0x86  Code  Gb  user_timer.o [1]
+WDT_Configure                0x3a4f   0xa4  Code  Lc  a31t21x_wdt.o [1]
+WDT_IRQHandlerC              0x3bbd   0x30  Code  Gb  a31t21x_wdt.o [1]
+__NVIC_ClearPendingIRQ       0x1fb1   0x18  Code  Lc  a31t21x_uart.o [1]
+__NVIC_ClearPendingIRQ       0x39ad   0x18  Code  Lc  a31t21x_wdt.o [1]
+__NVIC_ClearPendingIRQ     0x3'ddd1   0x18  Code  Lc  ul60730_clock_V01.o [1]
+__NVIC_ClearPendingIRQ     0x3'd88d   0x18  Code  Lc  ul60730_interrupt_V01.o [1]
+__NVIC_ClearPendingIRQ     0x3'c039   0x18  Code  Lc  ul60730_touch_V01.o [1]
+__NVIC_ClearPendingIRQ         0xd9   0x18  Code  Lc  touch_lib.o [5]
+__NVIC_DisableIRQ            0x1f91   0x20  Code  Lc  a31t21x_uart.o [1]
+__NVIC_DisableIRQ            0x2ced   0x20  Code  Lc  touch_config.o [1]
+__NVIC_DisableIRQ          0x3'ddb1   0x20  Code  Lc  ul60730_clock_V01.o [1]
+__NVIC_DisableIRQ          0x3'd86d   0x20  Code  Lc  ul60730_interrupt_V01.o [1]
+__NVIC_DisableIRQ          0x3'c019   0x20  Code  Lc  ul60730_touch_V01.o [1]
+__NVIC_EnableIRQ             0x1f79   0x18  Code  Lc  a31t21x_uart.o [1]
+__NVIC_EnableIRQ             0x3995   0x18  Code  Lc  a31t21x_wdt.o [1]
+__NVIC_EnableIRQ           0x3'dd99   0x18  Code  Lc  ul60730_clock_V01.o [1]
+__NVIC_EnableIRQ           0x3'd855   0x18  Code  Lc  ul60730_interrupt_V01.o [1]
+__NVIC_EnableIRQ           0x3'c001   0x18  Code  Lc  ul60730_touch_V01.o [1]
+__NVIC_EnableIRQ               0xc1   0x18  Code  Lc  touch_lib.o [5]
+__NVIC_GetPriority         0x3'de73   0x52  Code  Lc  ul60730_clock_V01.o [1]
+__NVIC_GetPriority         0x3'd92f   0x52  Code  Lc  ul60730_interrupt_V01.o [1]
+__NVIC_SetPriority           0x1fc9   0x8a  Code  Lc  a31t21x_uart.o [1]
+__NVIC_SetPriority           0x39c5   0x8a  Code  Lc  a31t21x_wdt.o [1]
+__NVIC_SetPriority           0x3625   0x8a  Code  Lc  main.o [1]
+__NVIC_SetPriority         0x3'dde9   0x8a  Code  Lc  ul60730_clock_V01.o [1]
+__NVIC_SetPriority         0x3'd8a5   0x8a  Code  Lc  ul60730_interrupt_V01.o [1]
+__NVIC_SystemReset           0x3c8d   0x14  Code  Lc  self_test.o [1]
+__aeabi_idiv                 0x1eb9         Code  Gb  I32DivModFast.o [3]
+__aeabi_idiv0                0x1f75         Code  Gb  IntDivZer.o [3]
+__aeabi_idivmod              0x1eb9         Code  Gb  I32DivModFast.o [3]
+__aeabi_memset               0x25f9         Code  Gb  ABImemset.o [3]
+__aeabi_uidiv                0x1ebf         Code  Gb  I32DivModFast.o [3]
+__aeabi_uidivmod             0x1ebf         Code  Gb  I32DivModFast.o [3]
+__cmain                      0x4989         Code  Gb  cmain.o [3]
+__exit                       0x4709   0x14  Code  Gb  exit.o [4]
+__iar_Memset4_word           0x2619         Code  Gb  ABImemset.o [3]
+__iar_Memset_word            0x2605         Code  Gb  ABImemset.o [3]
+__iar_data_init3             0x4909   0x28  Code  Gb  data_init.o [3]
+__iar_lz77_init3             0x4597  0x168  Code  Gb  lz77_init.o [3]
+__iar_program_start          0x4a15         Code  Gb  cstartup_M.o [3]
+__iar_zero_init3             0x48cd   0x3c  Code  Gb  zero_init3.o [3]
+__low_level_init             0x49a7    0x4  Code  Gb  low_level_init.o [2]
+__vector_table                  0x0         Data  Gb  a31t21x_startup_iar.o [1]
+_call_main                   0x4995         Code  Gb  cmain.o [3]
+_exit                        0x49b5         Code  Gb  cexit.o [3]
+_main                        0x49a3         Code  Gb  cmain.o [3]
+abort                        0x46ff    0xa  Code  Gb  abort.o [2]
+abs                          0x1f6d    0x8  Code  Gb  abs.o [2]
+app_uart_irq_handler         0x26bd   0x52  Code  Gb  debug.o [1]
+app_uart_rx_buf         0x2000'0f74    0x8  Data  Gb  debug.o [1]
+app_uart_rx_done        0x2000'1040    0x1  Data  Lc  debug.o [1]
+app_uart_tx_done        0x2000'103f    0x1  Data  Lc  debug.o [1]
+big_diff_thd            0x2000'098c   0x30  Data  Gb  user_function.o [1]
+dbg                     0x2000'0f58    0xc  Data  Gb  debug.o [1]
+exit                         0x49ab    0x8  Code  Gb  exit.o [2]
+func_p_Touch_Freq_Sel   0x2000'1034    0x4  Data  Gb  touch_lib.o [5]
+func_p_user_filter_diffdata
+                        0x2000'1030    0x4  Data  Gb  touch_lib.o [5]
+func_p_user_filter_onesensingdata
+                        0x2000'102c    0x4  Data  Gb  touch_lib.o [5]
+g_actv_ch_num           0x2000'0f7c    0x8  Data  Gb  touch_config.o [1]
+g_base_hold_cnt         0x2000'0ff4    0x8  Data  Gb  touch_config.o [1]
+g_base_sample_avg_data  0x2000'0eb0   0x1c  Data  Gb  touch_config.o [1]
+g_base_sample_sum_data  0x2000'0d4c   0x38  Data  Gb  touch_config.o [1]
+g_base_track_fast_gain  0x2000'0fb4    0x8  Data  Gb  touch_config.o [1]
+g_base_track_slow_gain  0x2000'0fac    0x8  Data  Gb  touch_config.o [1]
+g_baseline              0x2000'0e94   0x1c  Data  Gb  touch_config.o [1]
+g_debounce_cnt          0x2000'0fec    0x8  Data  Gb  touch_config.o [1]
+g_debounce_cnt_detect   0x2000'0fdc    0x8  Data  Gb  touch_config.o [1]
+g_debounce_cnt_release  0x2000'0fe4    0x8  Data  Gb  touch_config.o [1]
+g_diff_data             0x2000'0f28   0x10  Data  Gb  touch_config.o [1]
+g_diff_data_filter      0x2000'0f38   0x10  Data  Gb  touch_config.o [1]
+g_fluct_cnt             0x2000'0fc4    0x8  Data  Gb  touch_config.o [1]
+g_fluct_frq_sel         0x2000'0fcc    0x8  Data  Gb  touch_config.o [1]
+g_fluct_sum             0x2000'0ecc   0x1c  Data  Gb  touch_config.o [1]
+g_gcb                   0x2000'0d84   0x30  Data  Lc  a31t21x_gpio.o [1]
+g_iir_offset_cnt        0x2000'0f9c    0x8  Data  Gb  touch_config.o [1]
+g_lcb                   0x2000'0f64    0x8  Data  Lc  a31t21x_led.o [1]
+g_noise_thd_rate        0x2000'0fa4    0x8  Data  Gb  touch_config.o [1]
+g_one_sensing           0x2000'0dec   0x1c  Data  Gb  touch_config.o [1]
+g_one_sensing_compen    0x2000'0e24   0x1c  Data  Gb  touch_config.o [1]
+g_one_sensing_filter    0x2000'0e40   0x1c  Data  Gb  touch_config.o [1]
+g_one_sensing_filter_pre
+                        0x2000'0e5c   0x1c  Data  Gb  touch_config.o [1]
+g_one_sensing_pre       0x2000'0e08   0x1c  Data  Gb  touch_config.o [1]
+g_pcb                   0x2000'0f6c    0x8  Data  Lc  a31t21x_pwr.o [1]
+g_raw_data              0x2000'0e78   0x1c  Data  Gb  touch_config.o [1]
+g_rc_filter             0x2000'0f84    0x8  Data  Gb  touch_config.o [1]
+g_ref_ch_dir            0x2000'0f94    0x8  Data  Gb  touch_config.o [1]
+g_ref_ch_gain           0x2000'0f18   0x10  Data  Gb  touch_config.o [1]
+g_release_rate          0x2000'0fd4    0x8  Data  Gb  touch_config.o [1]
+g_reverse_rate          0x2000'0fbc    0x8  Data  Gb  touch_config.o [1]
+g_scb                   0x2000'0db4   0x1c  Data  Lc  a31t21x_scu.o [1]
+g_tcb                   0x2000'0cc8   0x48  Data  Lc  a31t21x_timer.o [1]
+g_thd_detect            0x2000'0f48   0x10  Data  Gb  touch_config.o [1]
+g_total_cap             0x2000'0f08   0x10  Data  Gb  touch_config.o [1]
+g_touch_sum_count       0x2000'0f8c    0x8  Data  Gb  touch_config.o [1]
+g_ucb                   0x2000'0c28   0x50  Data  Lc  a31t21x_uart.o [1]
+g_ucb                   0x2000'0c78   0x50  Data  Lc  a31t21x_usart1n.o [1]
+g_wcb                   0x2000'0ee8   0x10  Data  Lc  a31t21x_wdt.o [1]
+g_zero_sco              0x2000'0ef8   0x10  Data  Gb  touch_config.o [1]
+gu8ReloadCount          0x2000'103e    0x1  Data  Lc  a31t21x_wdt.o [1]
+main                         0x37d5  0x164  Code  Gb  main.o [1]
+s8_buff                 0x2000'0dd0   0x1c  Data  Lc  debug.o [1]
+s8_index                0x2000'1042    0x1  Data  Lc  debug.o [1]
+s8_step                 0x2000'1041    0x1  Data  Lc  debug.o [1]
+t_sysbit                0x2000'1038    0x2  Data  Gb  main.o [1]
+ts                      0x2000'0af4   0xdc  Data  Gb  touch_lib.o [5]
+ts_reg                  0x2000'0bd0   0x58  Data  Gb  touch_lib.o [5]
+uart                    0x2000'09bc  0x138  Data  Gb  debug.o [1]
+user                    0x2000'0d10   0x3c  Data  Gb  user_function.o [1]
+ut_expire_flag          0x2000'103c    0x2  Data  Lc  user_timer.o [1]
+ut_set_flag             0x2000'103a    0x2  Data  Lc  user_timer.o [1]
+ut_tick                 0x2000'1008    0x4  Data  Gb  user_timer.o [1]
+ut_timer_1              0x2000'100c    0x4  Data  Lc  user_timer.o [1]
+ut_timer_2              0x2000'1010    0x4  Data  Lc  user_timer.o [1]
+ut_timer_3              0x2000'1014    0x4  Data  Lc  user_timer.o [1]
+ut_timer_4              0x2000'1018    0x4  Data  Lc  user_timer.o [1]
+ut_timer_5              0x2000'101c    0x4  Data  Lc  user_timer.o [1]
+ut_timer_6              0x2000'1020    0x4  Data  Lc  user_timer.o [1]
+ut_timer_7              0x2000'1024    0x4  Data  Lc  user_timer.o [1]
+ut_timer_8              0x2000'1028    0x4  Data  Lc  user_timer.o [1]
+
+
+[1] = D:\SVN_KOREA\가전-국내\1_가전 Touch Base Code\32_Bit\A31T21x\Base_Code\Release\Ver_1.20\OutPut_SRC (Home Page)\Example_STKS-A31T216-RLN-TOUCH-A\example\touch\iar\Debug\Obj
+[2] = dl6M_tln.a
+[3] = rt6M_tl.a
+[4] = shb_l.a
+[5] = touch_V106_IAR83_230925.a
+
+  29 404 bytes of readonly  code memory
+   1 205 bytes of readonly  data memory (+ 4 absolute)
+   5 096 bytes of readwrite data memory
+
+Errors: none
+Warnings: none

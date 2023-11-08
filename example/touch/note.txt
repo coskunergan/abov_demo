@@ -1,0 +1,24 @@
+VER101 : 211116 
+VER102 : 211125
+	- API 추가 : TS_Set_VHS(), TS_Set_Frequency(), TS_Set_Freq_Shift(), 
+	- API 삭제 : TS_Set_Hisense_Level()
+	- TS_Make_Data() 함수 수정 : 주파수 선택 알고리즘 개선 - abs(delta[x]) 5회 누적값 으로 판단 
+VER104 : 220906
+            - Touch 알고리즘 변경 (각 채널별 개별 설정 가능 하게 변경)
+            - Baseline update 변경 
+            - I2C debug 추가 
+VER105 : 221020
+            - 변수 type 선언 변경 <Stdint.h> 제공 타입으로 변경
+            - Diff data filter에 값 잘못 넣는 부분 수정 
+            - I2C regmap data set up 추가
+            - Diff 변수 unsigned 로 수정 (diff data filster, 등등 연관 함수 역시 unsigend 로 수정)
+            - Led ISR에서 REF 채널 run 조건 수정 및 timming 이슈 관련 내용 추가 
+            - Diff data에 unsigned 형으로 값 넣게 변경
+            - if 조건에 의해 포인터 변수 맵핑 안되던 부분 수정 
+            - 최종 data인 diff data filter 값으로 계산 안하고 diff data로 계산 하던 부분 수정 
+            - Mesh shield 적용시 CS23 채널 shield disable 하던 구문 삭제
+            - ts.one_sensing_ref_first_data 초기값 넣을때 있던 if 조건 삭제
+VER106 : 230925
+	- GUI Tool 적용 위한, Library 구조 변경 적용
+            - Gesture 옵션 적용을 위한, 수정
+            - UL60730 옵션 적용을 위한, 수정
