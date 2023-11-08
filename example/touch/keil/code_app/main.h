@@ -48,6 +48,7 @@
 #if (LED_DRV_EN == 1)
 #include "led_driver.h"
 #endif
+#include "user_led.h"
 #if (UL60730_SELF_TEST_EN == 1)
 #include "self_test.h"
 #include "UL60730_lib_common_V01.h"
@@ -63,7 +64,7 @@
 #ifdef __cplusplus
 extern "C"
 {
-#endif  
+#endif
 
 
 #if (1)
@@ -78,7 +79,7 @@ enum system_clock
     SYS_CLK_1MHZ
 };
 typedef enum
-{   
+{
     TASK_LED = 0,
     TASK_TOUCH,
     TASK_GESTURE,
@@ -115,7 +116,7 @@ extern uint32_t SystemPeriClock;            /*!< System Clock Frequency (Peri Cl
     .clk_sel    = LED_CLK_MCCLK,            \
     .irq_prio   = DRIVER_PRIORITY_LOWEST,   \
 }
- 
+
 #define APP_UART_CONFIG                     \
 {                                           \
     .baudrate = 115200,                     \
@@ -124,7 +125,7 @@ extern uint32_t SystemPeriClock;            /*!< System Clock Frequency (Peri Cl
     .stop_bit = UART_STOP_BIT_1,            \
     .irq_prio = DRIVER_PRIORITY_LOWEST,     \
 }
-#endif       
+#endif
 /* Private macro -------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/

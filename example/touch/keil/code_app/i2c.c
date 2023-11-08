@@ -25,7 +25,8 @@
 
 #if (I2C_DEBUG_EN == 1)
 
-enum{
+enum
+{
     RXACK   = 0x01,
     TMODE   = 0x02,
     BUSY    = 0x04,
@@ -59,7 +60,7 @@ static __INLINE I2C_Type *I2C_REG(enum i2c_id id)
 
 static __INLINE IRQn_Type I2C_IRQ_NUM(enum i2c_id id)
 {
-    if (id == 0)
+    if(id == 0)
     {
         return (IRQn_Type)((uint8_t)I2C0_IRQn);
     }
@@ -71,16 +72,16 @@ static __INLINE IRQn_Type I2C_IRQ_NUM(enum i2c_id id)
 }
 
 //////////////////////////////////////////////////////////////////////////////////////
-int32_t HAL_I2C_SetOwnAddress(enum i2c_id id, uint8_t own_addr, uint8_t general_call )
+int32_t HAL_I2C_SetOwnAddress(enum i2c_id id, uint8_t own_addr, uint8_t general_call)
 {
     I2C_Type *i2c;
 
     DRIVER_ASSERT(id < I2C_ID_MAX);
 
-        /* Get I2C Register */
+    /* Get I2C Register */
     i2c = I2C_REG(id);
 
-        /* Set Slave Own Address */
+    /* Set Slave Own Address */
     i2c->SAR1 = (own_addr << 1) | (general_call << 0);
     i2c->SAR2 = (own_addr << 1) | (general_call << 0);
 
@@ -117,19 +118,19 @@ void HAL_I2C_Init(enum i2c_id id)
     i2c->CR |= (1 << 3);    // <ACKEN>
     i2c->CR |= (1 << 5);    // <IEN>
 
-    switch (I2C_FREQ)
+    switch(I2C_FREQ)
     {
         case I2C_FREQ_400KHZ:
-            scll = ((SystemPeriClock/800000) - 2) / 4;
-            sclh = ((SystemPeriClock/800000) - 2) / 4;
+            scll = ((SystemPeriClock / 800000) - 2) / 4;
+            sclh = ((SystemPeriClock / 800000) - 2) / 4;
             break;
         case I2C_FREQ_200KHZ:
-            scll = ((SystemPeriClock/400000) - 2) / 4;
-            sclh = ((SystemPeriClock/400000) - 2) / 4;
+            scll = ((SystemPeriClock / 400000) - 2) / 4;
+            sclh = ((SystemPeriClock / 400000) - 2) / 4;
             break;
         case I2C_FREQ_100KHZ:
-            scll = ((SystemPeriClock/200000) - 2) / 4;
-            sclh = ((SystemPeriClock/200000) - 2) / 4;
+            scll = ((SystemPeriClock / 200000) - 2) / 4;
+            sclh = ((SystemPeriClock / 200000) - 2) / 4;
             break;
         default:
             DRIVER_ASSERT(0);
@@ -142,7 +143,7 @@ void HAL_I2C_Init(enum i2c_id id)
     /* Set NVIC */
     NVIC_ClearPendingIRQ(I2C_IRQ_NUM(id));
     NVIC_SetPriority(I2C_IRQ_NUM(id), I2C_IRQ_PRIO);
-    NVIC_EnableIRQ(I2C_IRQ_NUM(id));    
+    NVIC_EnableIRQ(I2C_IRQ_NUM(id));
 }
 
 //////////////////////////////////////////////////////////////////////////////////////
@@ -164,10 +165,10 @@ static void I2C_SlaveIRQHandler(enum i2c_id id)
         return;
     }
 
-    if(status & SSEL)   // slave address matched 
+    if(status & SSEL)   // slave address matched
     {
         SubAddrPrevFlg = 0;
-        
+
         if(status & TMODE)
         {
             i2c->DR = RegMap[I2C_SubAddr];
@@ -192,7 +193,7 @@ static void I2C_SlaveIRQHandler(enum i2c_id id)
     else
     {
         SubAddrPrevFlg = 0;
-        
+
         if(status & TMODE)
         {
             if(status & RXACK)
@@ -216,7 +217,7 @@ static void I2C_SlaveIRQHandler(enum i2c_id id)
             }
         }
     }
-    
+
     i2c->ST = 0x800000FF;   // I2C Flag clear
 }
 
@@ -241,8 +242,8 @@ void DBG_Do_Task_I2C(void)
     }
 
     RegMap[REG_KEY_ID_1] = ts.detect_key & 0xFF;
-    RegMap[REG_KEY_ID_2] = (ts.detect_key>>8) & 0xFF;
-    RegMap[REG_KEY_ID_3] = (ts.detect_key>>16) & 0xFF;
+    RegMap[REG_KEY_ID_2] = (ts.detect_key >> 8) & 0xFF;
+    RegMap[REG_KEY_ID_3] = (ts.detect_key >> 16) & 0xFF;
 
     // subaddress 0x10~
     user.dataBuff[0] = ts.raw_data[CH_00][0];
@@ -252,7 +253,7 @@ void DBG_Do_Task_I2C(void)
     user.dataBuff[4] = ts.raw_data[CH_04][0];
     user.dataBuff[5] = ts.raw_data[CH_05][0];
     user.dataBuff[6] = ts.raw_data[CH_06][0];
-    
+
     user.dataBuff[7] = ts.baseline[CH_00][0];
     user.dataBuff[8] = ts.baseline[CH_01][0];
     user.dataBuff[9] = ts.baseline[CH_02][0];
@@ -260,7 +261,7 @@ void DBG_Do_Task_I2C(void)
     user.dataBuff[11] = ts.baseline[CH_04][0];
     user.dataBuff[12] = ts.baseline[CH_05][0];
     user.dataBuff[13] = ts.baseline[CH_06][0];
-    
+
     user.dataBuff[14] = ts.diff_data_filter[CH_00];
     user.dataBuff[15] = ts.diff_data_filter[CH_01];
     user.dataBuff[16] = ts.diff_data_filter[CH_02];

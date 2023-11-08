@@ -20,7 +20,7 @@
 struct led_ctrl_block
 {
     led_irq_handler_t   handler;
-    void *              context;
+    void               *context;
 };
 
 static struct led_ctrl_block g_lcb;
@@ -109,7 +109,7 @@ int32_t HAL_LED_Init(struct led_cfg *cfg, led_irq_handler_t handler, void *conte
 //////////////////////////////////////////////////////////////////////////////////////
 int32_t HAL_LED_DISP_ON(void)
 {
-    LED->LEDCON1 |= (1<<0); // Start LED
+    LED->LEDCON1 |= (1 << 0); // Start LED
 
     return DRIVER_ERROR_OK;
 }
@@ -117,7 +117,7 @@ int32_t HAL_LED_DISP_ON(void)
 //////////////////////////////////////////////////////////////////////////////////////
 int32_t HAL_LED_DISP_OFF(void)
 {
-    LED->LEDCON1 &= ~(1<<0);    // Stop LED
+    LED->LEDCON1 &= ~(1 << 0);  // Stop LED
 
     return DRIVER_ERROR_OK;
 }
@@ -128,7 +128,7 @@ int32_t HAL_LED_SetClock(enum led_clk_sel clk_sel, enum led_mcclk_sel mcclk_sel,
     uint32_t reg_val;
 
     /* Set WT Clock Source */
-    if (clk_sel == LED_CLK_MCCLK)
+    if(clk_sel == LED_CLK_MCCLK)
     {
         // Select MCCR Source
         reg_val = SCU->PPCLKSR;
@@ -162,15 +162,15 @@ static void LED_IRQHandlerC(void)
     status = (LED->SR & (1 << 2));
     LED->SR &= ~(1 << 2);       // Clear Flags
 
-    if (g_lcb.handler)
+    if(g_lcb.handler)
     {
-        if (status)
+        if(status)
         {
             event |= LED_EVENT_DONE;
         }
 
         /* Callback function */
-        if (event)
+        if(event)
         {
             g_lcb.handler(event, g_lcb.context);
         }
@@ -180,6 +180,6 @@ static void LED_IRQHandlerC(void)
 //////////////////////////////////////////////////////////////////////////////////////
 void LED_IRQHandler(void)
 {
-        LED_IRQHandlerC();
+    LED_IRQHandlerC();
 }
 

@@ -20,7 +20,7 @@
 
 void Port_Init(void)
 {
-		HAL_GPIO_Init();
+    HAL_GPIO_Init();
 }
 
 void Port_Configure_CLKO(void)
@@ -28,19 +28,19 @@ void Port_Configure_CLKO(void)
     /* Configure CLKO - PD0 */
     HAL_GPIO_SetFunction(PORTD, PIN0, Pn_MUX_AF3);
     HAL_GPIO_SetMode(PORTD, PIN0, GPIO_MODE_FUNC);
-	HAL_SCU_EnableClockOut(0);
+    HAL_SCU_EnableClockOut(0);
 }
 
 void Port_Configure_I2C(uint8_t id)
 {
     if(id == I2C_ID_0)
     {
-    
+
         /* Configure I2C0 SCL pin to be used */
         HAL_GPIO_SetFunction(PORTD, PIN0, Pn_MUX_AF1);
         HAL_GPIO_SetMode(PORTD, PIN0, GPIO_MODE_FUNC);
         HAL_GPIO_SetPull(PORTD, PIN0, GPIO_PULL_UP);
-        
+
         /* Configure I2C0 SDA pin to be used */
         HAL_GPIO_SetFunction(PORTD, PIN1, Pn_MUX_AF1);
         HAL_GPIO_SetMode(PORTD, PIN1, GPIO_MODE_FUNC);

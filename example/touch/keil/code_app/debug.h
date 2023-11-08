@@ -42,11 +42,12 @@ struct dbg_cfg
     uint8_t ch_cnt;
     uint8_t mask;
     uint32_t baud;
-    
-    struct{
-        uint8_t busy        :1;
-        uint8_t fla_dbg     :1;
-        uint8_t rsvd        :6;
+
+    struct
+    {
+        uint8_t busy        : 1;
+        uint8_t fla_dbg     : 1;
+        uint8_t rsvd        : 6;
     } flag;
 } ;
 
@@ -60,7 +61,7 @@ struct dbg_cfg
 #define DBG_RX_MSG_SIZE         25
 
 struct dbg_uart
-{   
+{
     uint16_t rx_write_idx;
     uint16_t rx_read_idx;
     uint8_t rx_queue[DBG_RX_BUF_SIZE];

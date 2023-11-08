@@ -26,9 +26,9 @@
 static __INLINE TIMER_Type *TIMER_REG(enum timer_id id)
 {
     /* TIMER10/11/12/13 */
-    if (id < 4)
+    if(id < 4)
     {
-        if (id != TIMER_ID_13)
+        if(id != TIMER_ID_13)
         {
             return (TIMER_Type *)(TIMER10_BASE + (TIMER_REG_OFFSET * id));
         }
@@ -47,9 +47,9 @@ static __INLINE TIMER_Type *TIMER_REG(enum timer_id id)
 static __INLINE IRQn_Type TIMER_IRQ_NUM(enum timer_id id)
 {
     /* TIMER10/11/12/13 */
-    if (id < 4)
+    if(id < 4)
     {
-        if (id != TIMER_ID_13)
+        if(id != TIMER_ID_13)
         {
             return (IRQn_Type)((uint8_t)TIMER10_IRQn + id);
         }
@@ -82,8 +82,8 @@ static int32_t TIMER_Configure(struct timer_ctrl_block *tcb,
 {
     uint32_t cfg_val = 0;
 
-        /* Configure Timer Operation Mode */
-    switch (cfg->mode)
+    /* Configure Timer Operation Mode */
+    switch(cfg->mode)
     {
         case TIMER_MODE_PERIODIC:
             cfg_val |= (TIMER_MODE_PERIODIC << 12);
@@ -105,8 +105,8 @@ static int32_t TIMER_Configure(struct timer_ctrl_block *tcb,
             return DRIVER_ERROR_PARAMETER;
     }
 
-        /* Configure Timer Clock Selection */
-    switch (cfg->clk_sel)
+    /* Configure Timer Clock Selection */
+    switch(cfg->clk_sel)
     {
         case TIMER_CLK_MCCLK:
         case TIMER_CLK_PCLK:
@@ -119,8 +119,8 @@ static int32_t TIMER_Configure(struct timer_ctrl_block *tcb,
             return DRIVER_ERROR_PARAMETER;
     }
 
-        /* Check range of prescaler */
-    if (cfg->prescaler > 4095)
+    /* Check range of prescaler */
+    if(cfg->prescaler > 4095)
     {
         return DRIVER_ERROR_PARAMETER;
     }
@@ -154,52 +154,52 @@ int32_t HAL_TIMER_Init(enum timer_id id, struct timer_cfg *cfg,
     tcb->context = context;
 
     /* Timer Block Enable */
-    if (id == TIMER_ID_10)
+    if(id == TIMER_ID_10)
     {
-        SCU->PER1 &= ~(1<<16);
-        SCU->PCER1 &= ~(1<<16);
-        SCU->PER1 |= (1<<16);
-        SCU->PCER1 |= (1<<16);
+        SCU->PER1 &= ~(1 << 16);
+        SCU->PCER1 &= ~(1 << 16);
+        SCU->PER1 |= (1 << 16);
+        SCU->PCER1 |= (1 << 16);
     }
-    else if (id == TIMER_ID_11)
+    else if(id == TIMER_ID_11)
     {
-        SCU->PER1 &= ~(1<<17);
-        SCU->PCER1 &= ~(1<<17);
-        SCU->PER1 |= (1<<17);
-        SCU->PCER1 |= (1<<17);
+        SCU->PER1 &= ~(1 << 17);
+        SCU->PCER1 &= ~(1 << 17);
+        SCU->PER1 |= (1 << 17);
+        SCU->PCER1 |= (1 << 17);
     }
-    else if (id == TIMER_ID_12)
+    else if(id == TIMER_ID_12)
     {
-        SCU->PER1 &= ~(1<<18);
-        SCU->PCER1 &= ~(1<<18);
-        SCU->PER1 |= (1<<18);
-        SCU->PCER1 |= (1<<18);
+        SCU->PER1 &= ~(1 << 18);
+        SCU->PCER1 &= ~(1 << 18);
+        SCU->PER1 |= (1 << 18);
+        SCU->PCER1 |= (1 << 18);
     }
-    else if (id == TIMER_ID_13)
+    else if(id == TIMER_ID_13)
     {
-        SCU->PER1 &= ~(1<<19);
-        SCU->PCER1 &= ~(1<<19);
-        SCU->PER1 |= (1<<19);
-        SCU->PCER1 |= (1<<19);
+        SCU->PER1 &= ~(1 << 19);
+        SCU->PCER1 &= ~(1 << 19);
+        SCU->PER1 |= (1 << 19);
+        SCU->PCER1 |= (1 << 19);
     }
-    else if (id == TIMER_ID_20)
+    else if(id == TIMER_ID_20)
     {
-        SCU->PER1 &= ~(1<<25);
-        SCU->PCER1 &= ~(1<<25);
-        SCU->PER1 |= (1<<25);
-        SCU->PCER1 |= (1<<25);
+        SCU->PER1 &= ~(1 << 25);
+        SCU->PCER1 &= ~(1 << 25);
+        SCU->PER1 |= (1 << 25);
+        SCU->PCER1 |= (1 << 25);
     }
-    else if (id == TIMER_ID_21)
+    else if(id == TIMER_ID_21)
     {
-        SCU->PER1 &= ~(1<<26);
-        SCU->PCER1 &= ~(1<<26);
-        SCU->PER1 |= (1<<26);
-        SCU->PCER1 |= (1<<26);
+        SCU->PER1 &= ~(1 << 26);
+        SCU->PCER1 &= ~(1 << 26);
+        SCU->PER1 |= (1 << 26);
+        SCU->PCER1 |= (1 << 26);
     }
 
     /* Configure Timer Parameter */
     ret = TIMER_Configure(tcb, timer, cfg);
-    if (ret != DRIVER_ERROR_OK)
+    if(ret != DRIVER_ERROR_OK)
     {
         HAL_TIMER_Deinit(id);
         return ret;
@@ -219,35 +219,35 @@ int32_t HAL_TIMER_Deinit(enum timer_id id)
     DRIVER_ASSERT(id < TIMER_ID_MAX);
 
     /* Timer1n Block Disable */
-    if (id == TIMER_ID_10)
+    if(id == TIMER_ID_10)
     {
-        SCU->PER1 &= ~(1<<16);
-        SCU->PCER1 &= ~(1<<16);
+        SCU->PER1 &= ~(1 << 16);
+        SCU->PCER1 &= ~(1 << 16);
     }
-    else if (id == TIMER_ID_11)
+    else if(id == TIMER_ID_11)
     {
-        SCU->PER1 &= ~(1<<17);
-        SCU->PCER1 &= ~(1<<17);
+        SCU->PER1 &= ~(1 << 17);
+        SCU->PCER1 &= ~(1 << 17);
     }
-    else if (id == TIMER_ID_12)
+    else if(id == TIMER_ID_12)
     {
-        SCU->PER1 &= ~(1<<18);
-        SCU->PCER1 &= ~(1<<18);
+        SCU->PER1 &= ~(1 << 18);
+        SCU->PCER1 &= ~(1 << 18);
     }
-    else if (id == TIMER_ID_13)
+    else if(id == TIMER_ID_13)
     {
-        SCU->PER1 &= ~(1<<19);
-        SCU->PCER1 &= ~(1<<19);
+        SCU->PER1 &= ~(1 << 19);
+        SCU->PCER1 &= ~(1 << 19);
     }
-    else if (id == TIMER_ID_20)
+    else if(id == TIMER_ID_20)
     {
-        SCU->PER1 &= ~(1<<25);
-        SCU->PCER1 &= ~(1<<25);
+        SCU->PER1 &= ~(1 << 25);
+        SCU->PCER1 &= ~(1 << 25);
     }
-    else if (id == TIMER_ID_21)
+    else if(id == TIMER_ID_21)
     {
-        SCU->PER1 &= ~(1<<26);
-        SCU->PCER1 &= ~(1<<26);
+        SCU->PER1 &= ~(1 << 26);
+        SCU->PCER1 &= ~(1 << 26);
     }
 
     /* Clear NVIC */
@@ -310,7 +310,7 @@ int32_t HAL_TIMER_StartPWM(enum timer_id id, enum timer_pwm_start_level level,
     DRIVER_ASSERT(tcb->mode == TIMER_MODE_PWM);
 
     /* Check PWM Period Match(A-Match) Event */
-    if (event & TIMER_PWM_EVENT_PERIOD)
+    if(event & TIMER_PWM_EVENT_PERIOD)
     {
         timer->CR |= (1 << 5);  // Enable Timer Match Interrupt
     }
@@ -321,7 +321,7 @@ int32_t HAL_TIMER_StartPWM(enum timer_id id, enum timer_pwm_start_level level,
     timer->BDR = duty;
 
     /* Set PWM Start Level */
-    if (level == TIMER_PWM_START_LOW)
+    if(level == TIMER_PWM_START_LOW)
     {
         timer->CR |= (1 << 8);
     }
@@ -329,7 +329,7 @@ int32_t HAL_TIMER_StartPWM(enum timer_id id, enum timer_pwm_start_level level,
     {
         timer->CR &= ~(1 << 8);
     }
-        
+
     /* Counter clear and start */
     timer->CR |= (1 << 15);
 
@@ -342,7 +342,7 @@ int32_t HAL_TIMER_StartCapture(enum timer_id id, enum timer_capture_clear clear)
     struct timer_ctrl_block *tcb;
     TIMER_Type *timer;
 
-        /* Get Register Name */
+    /* Get Register Name */
     tcb = &g_tcb[id];
     timer = TIMER_REG(id);
 
@@ -417,7 +417,7 @@ int32_t HAL_TIMER_GetCaptureCount(enum timer_id id, uint32_t *count, enum timer_
     timer = TIMER_REG(id);
 
     /* Get Capture Data */
-    if (reg == TIMER_CAPTURE_REG_CAPDR)
+    if(reg == TIMER_CAPTURE_REG_CAPDR)
     {
         *count = timer->CAPDR;
     }
@@ -443,16 +443,16 @@ int32_t HAL_TIMER_SetClock(enum timer_id id, enum timer_clk_sel clk_sel, uint16_
     timer = TIMER_REG(id);
 
     /* Check range of prescaler */
-    if (prescaler > 4095)
+    if(prescaler > 4095)
     {
         return DRIVER_ERROR_PARAMETER;
     }
 
     /* Set External Clock Source */
     // TIMER10/11/12/13
-    if (id < 4)
+    if(id < 4)
     {
-        if (clk_sel == TIMER_CLK_MCCLK)
+        if(clk_sel == TIMER_CLK_MCCLK)
         {
             // Select MCCR Source
             reg_val = SCU->PPCLKSR;
@@ -475,7 +475,7 @@ int32_t HAL_TIMER_SetClock(enum timer_id id, enum timer_clk_sel clk_sel, uint16_
     // TIMER20/21
     else
     {
-        if (clk_sel == TIMER_CLK_MCCLK)
+        if(clk_sel == TIMER_CLK_MCCLK)
         {
             // Select MCCR Source
             reg_val = SCU->PPCLKSR;
@@ -514,11 +514,11 @@ int32_t HAL_TIMER_SetIRQ(enum timer_id id, enum timer_irq_type type,
     timer = TIMER_REG(id);
 
     /* Set Timer Interrupt */
-    switch (type)
+    switch(type)
     {
         case TIMER_IRQ_COUNT_MATCH:
         case TIMER_IRQ_PWM_PERIOD:
-            if (enable)
+            if(enable)
             {
                 timer->CR |= (1 << 5);
             }
@@ -528,7 +528,7 @@ int32_t HAL_TIMER_SetIRQ(enum timer_id id, enum timer_irq_type type,
             }
             break;
         case TIMER_IRQ_CAPTURE_CAPDR:
-            if (enable)
+            if(enable)
             {
                 timer->CR |= (1 << 4);
             }
@@ -560,29 +560,29 @@ static void TIMER_IRQHandler(enum timer_id id)
     status = (timer->CR & 0x0c);
     timer->CR |= 0x0c;  // Clear Flags
 
-    if (tcb->handler)
+    if(tcb->handler)
     {
-        if (status & (1 << 2))
+        if(status & (1 << 2))
         {
-            if (tcb->mode == TIMER_MODE_CAPTURE)
+            if(tcb->mode == TIMER_MODE_CAPTURE)
             {
                 event |= TIMER_EVENT_CAPTURE_CAPDR;
             }
         }
         else
         {
-            if (tcb->mode == TIMER_MODE_PERIODIC || tcb->mode == TIMER_MODE_ONESHOT)
+            if(tcb->mode == TIMER_MODE_PERIODIC || tcb->mode == TIMER_MODE_ONESHOT)
             {
                 event |= TIMER_EVENT_COUNT_MATCH;
             }
-            else if (tcb->mode == TIMER_MODE_PWM && (tcb->pwm_event & TIMER_PWM_EVENT_PERIOD))
+            else if(tcb->mode == TIMER_MODE_PWM && (tcb->pwm_event & TIMER_PWM_EVENT_PERIOD))
             {
                 event |= TIMER_EVNET_PWM_PERIOD;
             }
         }
 
         /* Callback function */
-        if (event)
+        if(event)
         {
             tcb->handler(event, tcb->context);
         }
@@ -593,7 +593,7 @@ static void TIMER_IRQHandler(enum timer_id id)
 
 void TIMER10_IRQHandler(void)
 {
-#if (UL60730_SELF_TEST_EN == 1)     
+#if (UL60730_SELF_TEST_EN == 1)
     if(UL60730_g.intr_post_en || UL60730_g.intr_bist_en)
     {
         UL60730_TIMER10_ISR();

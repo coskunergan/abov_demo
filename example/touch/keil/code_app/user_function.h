@@ -34,21 +34,21 @@
 
 #define TOUCH_FREQ_SEL_EN           1
 #define USER_FILTER_ONESENSING_EN   0
-#define USER_FILTER_DIFFDATA_EN     0     
+#define USER_FILTER_DIFFDATA_EN     0
 
 #define HOLD_KEY_RELEASE_EN     1
 #define BIG_DIFF_CANCEL_EN      1
 #define MULTI_KEY_RESET_EN      0
-#define FIRST_KEY_PRIORITY_EN   0   
+#define FIRST_KEY_PRIORITY_EN   0
 #define CHANNEL_GROUPING_EN     0
 
 /************************************************************/
 /* Option Function. This feature requires the addition of a separate UL60730 Library files */
-#define UL60730_SELF_TEST_EN    1               
+#define UL60730_SELF_TEST_EN    1
 /************************************************************/
 /* Option Function. This feature requires the addition of a separate gesture code file */
-#define WHEEL_FUNCTION_EN       0               
-#define SLIDE_FUNCTION_EN       0               
+#define WHEEL_FUNCTION_EN       0
+#define SLIDE_FUNCTION_EN       0
 /************************************************************/
 
 
@@ -138,12 +138,12 @@
 /*************************
     M-Type LED
 *************************/
-#define SEG7_A  BIT(8)  
+#define SEG7_A  BIT(8)
 #define SEG7_B  BIT(9)
 #define SEG7_C  BIT(10)
-#define SEG7_D  BIT(11) 
+#define SEG7_D  BIT(11)
 #define SEG7_E  BIT(12)
-#define SEG7_F  BIT(13) 
+#define SEG7_F  BIT(13)
 #define SEG7_G  BIT(14)
 #define DIGIT_0 (SEG7_A|SEG7_B|SEG7_C|SEG7_D|SEG7_E|SEG7_F)
 #define DIGIT_1 (SEG7_B|SEG7_C)
@@ -194,16 +194,16 @@ typedef struct
 #if (MULTI_KEY_RESET_EN  == 1)
 #define MAX_MULTY_KEY_NUM   3
 
-#define CH00_MULTI_USE      1   
-#define CH01_MULTI_USE      1   
-#define CH02_MULTI_USE      1   
-#define CH03_MULTI_USE      1   
-#define CH04_MULTI_USE      0   
-#define CH05_MULTI_USE      0   
-#define CH06_MULTI_USE      0   
-#define CH07_MULTI_USE      0   
-#define CH08_MULTI_USE      0   
-#define CH09_MULTI_USE      0   
+#define CH00_MULTI_USE      1
+#define CH01_MULTI_USE      1
+#define CH02_MULTI_USE      1
+#define CH03_MULTI_USE      1
+#define CH04_MULTI_USE      0
+#define CH05_MULTI_USE      0
+#define CH06_MULTI_USE      0
+#define CH07_MULTI_USE      0
+#define CH08_MULTI_USE      0
+#define CH09_MULTI_USE      0
 #define CH10_MULTI_USE      0
 #define CH11_MULTI_USE      0
 #define CH12_MULTI_USE      0
@@ -217,7 +217,7 @@ typedef struct
 #define CH20_MULTI_USE      0
 #define CH21_MULTI_USE      0
 #define CH22_MULTI_USE      0
-#define CH23_MULTI_USE      0   
+#define CH23_MULTI_USE      0
 
 #define MULTY_CH_BIT    (((uint32_t)CH00_MULTI_USE<<0)+((uint32_t)CH01_MULTI_USE<<1)+((uint32_t)CH02_MULTI_USE<<2)+((uint32_t)CH03_MULTI_USE<<3)+((uint32_t)CH04_MULTI_USE<<4)+ \
                         ((uint32_t)CH05_MULTI_USE<<5)+((uint32_t)CH06_MULTI_USE<<6)+((uint32_t)CH07_MULTI_USE<<7)+((uint32_t)CH08_MULTI_USE<<8)+((uint32_t)CH09_MULTI_USE<<9)+        \
@@ -233,14 +233,14 @@ typedef struct
 #if (FIRST_KEY_PRIORITY_EN == 1)
 #define CH00_PRIORITY_LEVEL     0
 #define CH01_PRIORITY_LEVEL     0
-#define CH02_PRIORITY_LEVEL     0   
-#define CH03_PRIORITY_LEVEL     0   
-#define CH04_PRIORITY_LEVEL     0   
-#define CH05_PRIORITY_LEVEL     0   
-#define CH06_PRIORITY_LEVEL     0   
-#define CH07_PRIORITY_LEVEL     0  
-#define CH08_PRIORITY_LEVEL     0   
-#define CH09_PRIORITY_LEVEL     0   
+#define CH02_PRIORITY_LEVEL     0
+#define CH03_PRIORITY_LEVEL     0
+#define CH04_PRIORITY_LEVEL     0
+#define CH05_PRIORITY_LEVEL     0
+#define CH06_PRIORITY_LEVEL     0
+#define CH07_PRIORITY_LEVEL     0
+#define CH08_PRIORITY_LEVEL     0
+#define CH09_PRIORITY_LEVEL     0
 #define CH10_PRIORITY_LEVEL     0
 #define CH11_PRIORITY_LEVEL     0
 #define CH12_PRIORITY_LEVEL     0
@@ -253,15 +253,15 @@ typedef struct
 #define CH19_PRIORITY_LEVEL     0
 #define CH20_PRIORITY_LEVEL     0
 #define CH21_PRIORITY_LEVEL     0
-#define CH22_PRIORITY_LEVEL     0   
-#define CH23_PRIORITY_LEVEL     0   
+#define CH22_PRIORITY_LEVEL     0
+#define CH23_PRIORITY_LEVEL     0
 
 /************************************************************** don't modify *************************************************************/
 #define PRIORITY_CH_BIT (((uint32_t)CH00_PRIORITY_LEVEL<<0)|((uint32_t)CH01_PRIORITY_LEVEL<<1)|((uint32_t)CH02_PRIORITY_LEVEL<<2)|((uint32_t)CH03_PRIORITY_LEVEL<<3)|((uint32_t)CH04_PRIORITY_LEVEL<<4)| \
                         ((uint32_t)CH05_PRIORITY_LEVEL<<5)|((uint32_t)CH06_PRIORITY_LEVEL<<6)|((uint32_t)CH07_PRIORITY_LEVEL<<7)|((uint32_t)CH08_PRIORITY_LEVEL<<8)|((uint32_t)CH09_PRIORITY_LEVEL<<9)| \
                         ((uint32_t)CH10_PRIORITY_LEVEL<<10)|((uint32_t)CH11_PRIORITY_LEVEL<<11)|((uint32_t)CH12_PRIORITY_LEVEL<<12)|((uint32_t)CH13_PRIORITY_LEVEL<<13)|((uint32_t)CH14_PRIORITY_LEVEL<<14)| \
                         ((uint32_t)CH15_PRIORITY_LEVEL<<15)|((uint32_t)CH16_PRIORITY_LEVEL<<16)|((uint32_t)CH17_PRIORITY_LEVEL<<17)|((uint32_t)CH18_PRIORITY_LEVEL<<18)|((uint32_t)CH19_PRIORITY_LEVEL<<19)| \
-                        ((uint32_t)CH20_PRIORITY_LEVEL<<20)|((uint32_t)CH21_PRIORITY_LEVEL<<21)|((uint32_t)CH22_PRIORITY_LEVEL<<22)|((uint32_t)CH23_PRIORITY_LEVEL<<23)) 
+                        ((uint32_t)CH20_PRIORITY_LEVEL<<20)|((uint32_t)CH21_PRIORITY_LEVEL<<21)|((uint32_t)CH22_PRIORITY_LEVEL<<22)|((uint32_t)CH23_PRIORITY_LEVEL<<23))
 
 /******************************************************************************************************************************************/
 #endif
@@ -302,30 +302,30 @@ typedef struct
     TOUCH POS NOISE Parameter
 *************************/
 #if (BIG_DIFF_CANCEL_EN == 1)
-#define BIG_DIFF_THD_CH00   3000 
-#define BIG_DIFF_THD_CH01   3000 
-#define BIG_DIFF_THD_CH02   3000 
-#define BIG_DIFF_THD_CH03   3000 
-#define BIG_DIFF_THD_CH04   3000 
-#define BIG_DIFF_THD_CH05   3000 
-#define BIG_DIFF_THD_CH06   3000 
-#define BIG_DIFF_THD_CH07   3000 
-#define BIG_DIFF_THD_CH08   3000 
-#define BIG_DIFF_THD_CH09   3000 
-#define BIG_DIFF_THD_CH10   3000 
-#define BIG_DIFF_THD_CH11   3000 
-#define BIG_DIFF_THD_CH12   3000 
-#define BIG_DIFF_THD_CH13   3000 
-#define BIG_DIFF_THD_CH14   3000 
-#define BIG_DIFF_THD_CH15   3000 
-#define BIG_DIFF_THD_CH16   3000 
-#define BIG_DIFF_THD_CH17   3000 
-#define BIG_DIFF_THD_CH18   3000 
-#define BIG_DIFF_THD_CH19   3000 
-#define BIG_DIFF_THD_CH20   3000 
-#define BIG_DIFF_THD_CH21   3000 
-#define BIG_DIFF_THD_CH22   3000 
-#define BIG_DIFF_THD_CH23   3000 
+#define BIG_DIFF_THD_CH00   3000
+#define BIG_DIFF_THD_CH01   3000
+#define BIG_DIFF_THD_CH02   3000
+#define BIG_DIFF_THD_CH03   3000
+#define BIG_DIFF_THD_CH04   3000
+#define BIG_DIFF_THD_CH05   3000
+#define BIG_DIFF_THD_CH06   3000
+#define BIG_DIFF_THD_CH07   3000
+#define BIG_DIFF_THD_CH08   3000
+#define BIG_DIFF_THD_CH09   3000
+#define BIG_DIFF_THD_CH10   3000
+#define BIG_DIFF_THD_CH11   3000
+#define BIG_DIFF_THD_CH12   3000
+#define BIG_DIFF_THD_CH13   3000
+#define BIG_DIFF_THD_CH14   3000
+#define BIG_DIFF_THD_CH15   3000
+#define BIG_DIFF_THD_CH16   3000
+#define BIG_DIFF_THD_CH17   3000
+#define BIG_DIFF_THD_CH18   3000
+#define BIG_DIFF_THD_CH19   3000
+#define BIG_DIFF_THD_CH20   3000
+#define BIG_DIFF_THD_CH21   3000
+#define BIG_DIFF_THD_CH22   3000
+#define BIG_DIFF_THD_CH23   3000
 #endif
 
 #if (HOLD_KEY_RELEASE_EN == 1)
@@ -333,7 +333,7 @@ typedef struct
 #endif
 
 #if (USER_FILTER_DIFFDATA_EN == 1)
-#define RAW_Q_SIZE              3       
+#define RAW_Q_SIZE              3
 #endif
 
 #if (USER_FILTER_ONESENSING_EN == 1)
@@ -371,7 +371,7 @@ struct user_param
     uint16_t hold_key_release_time;
 #endif
 #if (FIRST_KEY_PRIORITY_EN == 1)
-    uint32_t priority_ch_idx;  
+    uint32_t priority_ch_idx;
 #endif
 
 #if (MULTI_KEY_RESET_EN  == 1)
@@ -386,12 +386,12 @@ struct user_param
 
 #if (USER_FILTER_DIFFDATA_EN == 1)
     uint16_t diff_queue[TS_MAX_KEY][RAW_Q_SIZE];
-    uint8_t diff_queue_idx; 
+    uint8_t diff_queue_idx;
 #endif
 
 #if (USER_FILTER_ONESENSING_EN == 1)
-    uint16_t medDataBuf[TS_MAX_KEY][2][FILTER_SIZE_MID+1];
-    uint16_t avgDataBuf[TS_MAX_KEY][2][FILTER_SIZE_MAX+1]; 
+    uint16_t medDataBuf[TS_MAX_KEY][2][FILTER_SIZE_MID + 1];
+    uint16_t avgDataBuf[TS_MAX_KEY][2][FILTER_SIZE_MAX + 1];
 #endif
 
 #if (I2C_DEBUG_EN == 1)
@@ -418,8 +418,8 @@ void TS_User_Filter_diffdata(void);
 
 #if (USER_FILTER_ONESENSING_EN == 1)
 void TS_User_Filter_onesensingdata(void);
-uint16_t filter_median (uint16_t input, uint16_t* medDataBuf);
-uint16_t filter_moving_average (uint16_t input, uint16_t* avgDataBuf);
+uint16_t filter_median(uint16_t input, uint16_t *medDataBuf);
+uint16_t filter_moving_average(uint16_t input, uint16_t *avgDataBuf);
 #endif
 
 #if (TOUCH_FREQ_SEL_EN == 1)
@@ -435,7 +435,7 @@ extern uint8_t key_group_id[TS_MAX_KEY];
 #endif
 
 #if ((HOLD_KEY_RELEASE_EN | MULTI_KEY_RESET_EN | FIRST_KEY_PRIORITY_EN | BIG_DIFF_CANCEL_EN | CHANNEL_GROUPING_EN ) == 1)
-extern void Touch_Key_Scenario (void);
+extern void Touch_Key_Scenario(void);
 #endif
 
 #endif

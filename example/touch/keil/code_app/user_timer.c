@@ -62,29 +62,29 @@ void Timer1_ISR(void)
 /*************************************************************
   - FUNCTION & CLASS NAME
      void UT_Clear_Timer(u8 utimer)
-     
+
   - DESCRIPTION
-     
+
   - PARAMETER & RETURN
-     return : 
-     input1 : 
+     return :
+     input1 :
      input2 :
-     
+
   - TRACEBILITY
-     
+
 *************************************************************/
 void ut_InitParam(void)
 {
     ut_timer_1 = 0;
     ut_timer_2 = 0;
     ut_timer_3 = 0;
-    #if (0)
+#if (0)
     ut_timer_4 = 0;
     ut_timer_5 = 0;
     ut_timer_6 = 0;
     ut_timer_7 = 0;
     ut_timer_8 = 0;
-    #endif
+#endif
     ut_set_flag = 0;
     ut_expire_flag = 0;
 }
@@ -118,34 +118,34 @@ void UT_Set_Timer(uint16_t utid, uint32_t timeout)
     uint32_t ticks;
 
     ticks = ut_tick;
-    
-    switch (utid)
-    {   
-        case UT_INIT_DELAY : 
+
+    switch(utid)
+    {
+        case UT_INIT_DELAY :
             ut_timer_1 = ticks + timeout;
             break;
-        case UT_REVERSE : 
+        case UT_REVERSE :
             ut_timer_2 = ticks + timeout;
             break;
-        case UT_BASE_UPDATE: 
+        case UT_BASE_UPDATE:
             ut_timer_3 = ticks + timeout;
-            break;  
-        case UT_HOLD_KEY_RELEASE: 
+            break;
+        case UT_HOLD_KEY_RELEASE:
             ut_timer_4 = ticks + timeout;
             break;
-        case UT_SLIDE_EVENT_HOLD: 
+        case UT_SLIDE_EVENT_HOLD:
             ut_timer_5 = ticks + timeout;
             break;
-        case UT_WHEEL_EVENT_HOLD: 
+        case UT_WHEEL_EVENT_HOLD:
             ut_timer_6 = ticks + timeout;
             break;
-        case UT_7: 
+        case UT_7:
             ut_timer_7 = ticks + timeout;
             break;
-        case UT_8: 
+        case UT_8:
             ut_timer_8 = ticks + timeout;
             break;
-        default: 
+        default:
             break;
     }
     /* set timer-set flag and clear time-out flag */
@@ -171,43 +171,43 @@ u16 ut_GetElaps(u16 m_utid)
     u32 dwTicks;
 
     dwTicks = g_systick;
-    
-    switch (m_utid)
-    {   
-        case UT_INIT_DELAY : 
+
+    switch(m_utid)
+    {
+        case UT_INIT_DELAY :
             dwCapt_ms = s32_Capture_1;
             break;
-        case UT_REVERSE : 
+        case UT_REVERSE :
             dwCapt_ms = s32_Capture_2;
             break;
-        case UT_BASE_HOLD: 
+        case UT_BASE_HOLD:
             dwCapt_ms = s32_Capture_3;
-            break;              
-        case UT_KEY_RELEASE: 
+            break;
+        case UT_KEY_RELEASE:
             dwCapt_ms = s32_Capture_4;
             break;
-        case UT_5: 
+        case UT_5:
             dwCapt_ms = s32_Capture_5;
             break;
-        case UT_6: 
+        case UT_6:
             dwCapt_ms = s32_Capture_6;
             break;
-        case UT_7: 
+        case UT_7:
             dwCapt_ms = s32_Capture_7;
             break;
-        case UT_INIT_DELAY: 
+        case UT_INIT_DELAY:
             dwCapt_ms = s32_Capture_8;
             break;
-        case UT_9: 
+        case UT_9:
             dwCapt_ms = s32_Capture_9;
             break;
-        default: 
+        default:
             break;
     }
-    
-    if (dwTicks > dwCapt_ms)
+
+    if(dwTicks > dwCapt_ms)
     {
-        if (dwTicks - dwCapt_ms > 65535)
+        if(dwTicks - dwCapt_ms > 65535)
         {
             elap_ms = 0xffff;
         }
@@ -218,7 +218,7 @@ u16 ut_GetElaps(u16 m_utid)
     }
     else
     {
-        if (dwCapt_ms - dwTicks > 65535)
+        if(dwCapt_ms - dwTicks > 65535)
         {
             elap_ms = 0xffff;
         }
@@ -256,38 +256,38 @@ uint16_t UT_Get_Status(void)
 void UT_Clear_Timer(uint16_t utid)
 {
     /* clear user-timer */
-    switch (utid)
-    {       
-        case UT_INIT_DELAY : 
+    switch(utid)
+    {
+        case UT_INIT_DELAY :
             ut_timer_1 = 0;
-            break;  
-        case UT_REVERSE : 
+            break;
+        case UT_REVERSE :
             ut_timer_2 = 0;
-            break;      
-        case UT_BASE_UPDATE : 
+            break;
+        case UT_BASE_UPDATE :
             ut_timer_3 = 0;
-            break;      
-        case UT_HOLD_KEY_RELEASE : 
+            break;
+        case UT_HOLD_KEY_RELEASE :
             ut_timer_4 = 0;
             break;
-        case UT_SLIDE_EVENT_HOLD : 
+        case UT_SLIDE_EVENT_HOLD :
             ut_timer_5 = 0;
-            break;  
-        case UT_WHEEL_EVENT_HOLD : 
+            break;
+        case UT_WHEEL_EVENT_HOLD :
             ut_timer_6 = 0;
-            break;      
-        case UT_7 : 
+            break;
+        case UT_7 :
             ut_timer_7 = 0;
-            break;             
-        case UT_8 : 
+            break;
+        case UT_8 :
             ut_timer_8 = 0;
             break;
-        default: 
+        default:
             break;
     }
 
     /* clear timer-set flag and time-out flag */
-    if (utid)
+    if(utid)
     {
         ut_set_flag &= ~utid;
         ut_expire_flag &= ~utid;
@@ -308,75 +308,75 @@ static void UT_Check_Expire(void)
 
     systick = ut_tick;
 
-    if (ut_set_flag)
+    if(ut_set_flag)
     {
-        if (ut_set_flag & UT_INIT_DELAY)
+        if(ut_set_flag & UT_INIT_DELAY)
         {
-            if((ut_timer_1 <= systick) && ((systick-ut_timer_1) < 0x80000000))
+            if((ut_timer_1 <= systick) && ((systick - ut_timer_1) < 0x80000000))
             {
                 ut_timer_1 = 0;
                 wFlag |= UT_INIT_DELAY;
             }
         }
-        if (ut_set_flag & UT_REVERSE)
+        if(ut_set_flag & UT_REVERSE)
         {
-            if((ut_timer_2 <= systick) && ((systick-ut_timer_2) < 0x80000000))
+            if((ut_timer_2 <= systick) && ((systick - ut_timer_2) < 0x80000000))
             {
                 ut_timer_2 = 0;
                 wFlag |= UT_REVERSE;
             }
         }
-        if (ut_set_flag & UT_BASE_UPDATE)
+        if(ut_set_flag & UT_BASE_UPDATE)
         {
-            if((ut_timer_3 <= systick) && ((systick-ut_timer_3) < 0x80000000))
+            if((ut_timer_3 <= systick) && ((systick - ut_timer_3) < 0x80000000))
             {
                 ut_timer_3 = 0;
                 wFlag |= UT_BASE_UPDATE;
             }
         }
-        if (ut_set_flag & UT_HOLD_KEY_RELEASE)
+        if(ut_set_flag & UT_HOLD_KEY_RELEASE)
         {
-            
-            if((ut_timer_4 <= systick) && ((systick-ut_timer_4) < 0x80000000))
+
+            if((ut_timer_4 <= systick) && ((systick - ut_timer_4) < 0x80000000))
             {
                 ut_timer_4 = 0;
                 wFlag |= UT_HOLD_KEY_RELEASE;
             }
         }
-        if (ut_set_flag & UT_SLIDE_EVENT_HOLD)
+        if(ut_set_flag & UT_SLIDE_EVENT_HOLD)
         {
-            if((ut_timer_5 <= systick) && ((systick-ut_timer_5) < 0x80000000))
+            if((ut_timer_5 <= systick) && ((systick - ut_timer_5) < 0x80000000))
             {
                 ut_timer_5 = 0;
                 wFlag |= UT_SLIDE_EVENT_HOLD;
             }
         }
-        if (ut_set_flag & UT_WHEEL_EVENT_HOLD)
+        if(ut_set_flag & UT_WHEEL_EVENT_HOLD)
         {
-            if((ut_timer_6 <= systick) && ((systick-ut_timer_6) < 0x80000000))
+            if((ut_timer_6 <= systick) && ((systick - ut_timer_6) < 0x80000000))
             {
                 ut_timer_6 = 0;
                 wFlag |= UT_WHEEL_EVENT_HOLD;
             }
         }
-        if (ut_set_flag & UT_7)
+        if(ut_set_flag & UT_7)
         {
-            if((ut_timer_7 <= systick) && ((systick-ut_timer_7) < 0x80000000))
+            if((ut_timer_7 <= systick) && ((systick - ut_timer_7) < 0x80000000))
             {
                 ut_timer_7 = 0;
                 wFlag |= UT_7;
             }
         }
-        if (ut_set_flag & UT_8)
+        if(ut_set_flag & UT_8)
         {
-            if((ut_timer_8 <= systick) && ((systick-ut_timer_8) < 0x80000000))
+            if((ut_timer_8 <= systick) && ((systick - ut_timer_8) < 0x80000000))
             {
                 ut_timer_8 = 0;
                 wFlag |= UT_8;
             }
         }
         /* user-timer-out-flag set */
-        if (wFlag)
+        if(wFlag)
         {
             ut_expire_flag |= wFlag;
         }
@@ -399,29 +399,29 @@ uint8_t UT_Is_Expired(uint16_t utid)
 
     rtn = 0;
     /* if time-out flag is setted */
-    if (ut_expire_flag)
+    if(ut_expire_flag)
     {
-        if (utid)
+        if(utid)
         {
-            if ((ut_expire_flag & utid) == utid)
+            if((ut_expire_flag & utid) == utid)
             {
                 rtn = 1;
-                ut_expire_flag &= ~utid;    // clear time-out flag 
+                ut_expire_flag &= ~utid;    // clear time-out flag
                 ut_set_flag &= ~utid;
-                UT_Clear_Timer(utid);           
+                UT_Clear_Timer(utid);
             }
         }
     }
-    
+
     return(rtn);
 }
 
 
 #if (0)
 /** *******************************************************************
- * @brief       
- * @param[in]   
- * @return  
+ * @brief
+ * @param[in]
+ * @return
  *
  *********************************************************************/
 void ut_SW_Start(u16 m_utid)    // SW: STOP WATCH
@@ -429,37 +429,37 @@ void ut_SW_Start(u16 m_utid)    // SW: STOP WATCH
     u32 dwTicks;
 
     dwTicks = g_systick;
-    
-    switch (m_utid)
-    {   
-        case UT_INIT_DELAY : 
+
+    switch(m_utid)
+    {
+        case UT_INIT_DELAY :
             ut_timer_1 = dwTicks;
             break;
-        case UT_REVERSE : 
+        case UT_REVERSE :
             ut_timer_2 = dwTicks;
             break;
-        case UT_BASE_HOLD: 
+        case UT_BASE_HOLD:
             ut_timer_3 = dwTicks;
-            break;              
-        case UT_KEY_RELEASE: 
+            break;
+        case UT_KEY_RELEASE:
             ut_timer_4 = dwTicks;
             break;
-        case UT_5: 
+        case UT_5:
             ut_timer_5 = dwTicks;
             break;
-        case UT_6: 
+        case UT_6:
             ut_timer_6 = dwTicks;
             break;
-        case UT_7: 
+        case UT_7:
             ut_timer_7 = dwTicks;
             break;
-        case UT_8: 
+        case UT_8:
             ut_timer_8 = dwTicks;
             break;
-        case UT_9: 
+        case UT_9:
             s32_timer_9 = dwTicks;
             break;
-        default: 
+        default:
             break;
     }
     /* set timer-set flag and clear time-out flag */
@@ -470,9 +470,9 @@ void ut_SW_Start(u16 m_utid)    // SW: STOP WATCH
     }
 }
 /** *******************************************************************
- * @brief       
- * @param[in]   
- * @return  
+ * @brief
+ * @param[in]
+ * @return
  *
  *********************************************************************/
 void ut_SW_GetLap(u16 m_utid)
@@ -480,37 +480,37 @@ void ut_SW_GetLap(u16 m_utid)
     u32 dwTicks;
 
     dwTicks = g_systick;
-    
-    switch (m_utid)
-    {   
-        case UT_INIT_DELAY : 
-            ut_timer_1 = dwTicks;            
+
+    switch(m_utid)
+    {
+        case UT_INIT_DELAY :
+            ut_timer_1 = dwTicks;
             break;
-        case UT_REVERSE : 
+        case UT_REVERSE :
             ut_timer_2 = dwTicks;
             break;
-        case UT_BASE_HOLD: 
+        case UT_BASE_HOLD:
             ut_timer_3 = dwTicks;
-            break;              
-        case UT_KEY_RELEASE: 
+            break;
+        case UT_KEY_RELEASE:
             ut_timer_4 = dwTicks;
             break;
-        case UT_5: 
+        case UT_5:
             ut_timer_5 = dwTicks;
             break;
-        case UT_6: 
+        case UT_6:
             ut_timer_6 = dwTicks;
             break;
-        case UT_7: 
+        case UT_7:
             ut_timer_7 = dwTicks;
             break;
-        case UT_8: 
+        case UT_8:
             ut_timer_8 = dwTicks;
             break;
-        case UT_9: 
+        case UT_9:
             s32_timer_9 = dwTicks;
             break;
-        default: 
+        default:
             break;
     }
     /* set timer-set flag and clear time-out flag */

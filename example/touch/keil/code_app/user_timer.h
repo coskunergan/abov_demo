@@ -19,14 +19,14 @@
 #ifndef __USERTIMER_H__
 #define __USERTIMER_H__
 
-typedef enum 
+typedef enum
 {
     UT_MIN              = 0x00,
-    UT_INIT_DELAY       = 0x01,  
-    UT_REVERSE          = 0x02,  
+    UT_INIT_DELAY       = 0x01,
+    UT_REVERSE          = 0x02,
     UT_BASE_UPDATE      = 0x04,
     UT_HOLD_KEY_RELEASE = 0x08,
-    UT_SLIDE_EVENT_HOLD = 0x10, 
+    UT_SLIDE_EVENT_HOLD = 0x10,
     UT_WHEEL_EVENT_HOLD = 0x20,
     UT_7                = 0x40,
     UT_8                = 0x80,

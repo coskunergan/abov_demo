@@ -46,11 +46,11 @@ static __INLINE enum dma_peri UART_TX_DMA_PERI(enum uart_id id)
 struct uart_ctrl_block
 {
     uart_irq_handler_t  handler;
-    void *              context;
+    void               *context;
     uint32_t            tx_busy : 1;
     uint32_t            rx_busy : 1;
-    uint8_t *           tx_buf;
-    uint8_t *           rx_buf;
+    uint8_t            *tx_buf;
+    uint8_t            *rx_buf;
     uint32_t            tx_len;
     uint32_t            rx_len;
     volatile uint32_t   tx_count;
@@ -74,8 +74,8 @@ static int32_t UART_Configure(struct uart_ctrl_block *ucb,
     uint32_t bdr, bfr;
     uint32_t fd;
 
-		/* Set Data Length */
-    switch (cfg->data_bit)
+    /* Set Data Length */
+    switch(cfg->data_bit)
     {
         case UART_DATA_BIT_5:
         case UART_DATA_BIT_6:
@@ -86,46 +86,46 @@ static int32_t UART_Configure(struct uart_ctrl_block *ucb,
         default:
             return DRIVER_ERROR_PARAMETER;
     }
-		/* Set Parity */
-    switch (cfg->parity_bit)
+    /* Set Parity */
+    switch(cfg->parity_bit)
     {
         case UART_PARITY_BIT_NONE:
-						cfg_val &= ~(1 << 3);
+            cfg_val &= ~(1 << 3);
             break;
         case UART_PARITY_BIT_ODD:
-						cfg_val |= (1 << 3);
+            cfg_val |= (1 << 3);
             cfg_val &= ~(1 << 4);
             break;
         case UART_PARITY_BIT_EVEN:
-						cfg_val |= (1 << 3);
+            cfg_val |= (1 << 3);
             cfg_val |= (1 << 4);
             break;
         case UART_PARITY_BIT_STUCK:
-						cfg_val |= (1 << 3);
+            cfg_val |= (1 << 3);
             cfg_val |= (1 << 5);
             break;
         default:
             return DRIVER_ERROR_PARAMETER;
     }
-		/* Set Stop Bit */
-    switch (cfg->stop_bit)
+    /* Set Stop Bit */
+    switch(cfg->stop_bit)
     {
         case UART_STOP_BIT_1:
-						cfg_val &= ~(1 << 2);
+            cfg_val &= ~(1 << 2);
             break;
         case UART_STOP_BIT_2:
-						cfg_val |= (1 << 2);
+            cfg_val |= (1 << 2);
             break;
         default:
             return DRIVER_ERROR_PARAMETER;
     }
     uart->LCR = cfg_val;
 
-		/* Set Baudrate */
+    /* Set Baudrate */
     numerator = SystemCoreClock / 2;
     denominator = 16 * cfg->baudrate;
 
-		bdr = (numerator / denominator);
+    bdr = (numerator / denominator);
 
     fd = numerator - (bdr * denominator);
     bfr = (fd * 256) / denominator;
@@ -149,7 +149,7 @@ int32_t HAL_UART_Init(enum uart_id id, struct uart_cfg *cfg,
     DRIVER_ASSERT(id < UART_ID_MAX);
     DRIVER_ASSERT(cfg != NULL);
 
-		/* Get Register Name */
+    /* Get Register Name */
     ucb = &g_ucb[id];
     uart = UART_REG(id);
 
@@ -157,32 +157,32 @@ int32_t HAL_UART_Init(enum uart_id id, struct uart_cfg *cfg,
     ucb->handler = handler;
     ucb->context = context;
 
-		/* UART Block Enable */
-		if (uart == UART0)
-		{
-				SCU->PER2 &= ~(1<<12);
-				SCU->PCER2 &= ~(1<<12);
-				SCU->PER2 |= (1<<12);
-				SCU->PCER2 |= (1<<12);		
-		}
-		else if(uart == UART1)
-		{
-				SCU->PER2 &= ~(1<<13);
-				SCU->PCER2 &= ~(1<<13);
-				SCU->PER2 |= (1<<13);
-				SCU->PCER2 |= (1<<13);
-		}
+    /* UART Block Enable */
+    if(uart == UART0)
+    {
+        SCU->PER2 &= ~(1 << 12);
+        SCU->PCER2 &= ~(1 << 12);
+        SCU->PER2 |= (1 << 12);
+        SCU->PCER2 |= (1 << 12);
+    }
+    else if(uart == UART1)
+    {
+        SCU->PER2 &= ~(1 << 13);
+        SCU->PCER2 &= ~(1 << 13);
+        SCU->PER2 |= (1 << 13);
+        SCU->PCER2 |= (1 << 13);
+    }
 
-		/* Check Data Line Status */
-    while (uart->LSR & UART_LINE_STATUS_RX_DONE)
+    /* Check Data Line Status */
+    while(uart->LSR & UART_LINE_STATUS_RX_DONE)
     {
         reg_val = uart->RBR;
     }
-    while (!(uart->LSR & UART_LINE_STATUS_TX_READY))
+    while(!(uart->LSR & UART_LINE_STATUS_TX_READY))
     {
     }
 
-		/* UART Register Initialize */
+    /* UART Register Initialize */
     uart->IER = 0;
     uart->LCR = 0;
     uart->DCR = 0;
@@ -190,18 +190,18 @@ int32_t HAL_UART_Init(enum uart_id id, struct uart_cfg *cfg,
     reg_val = uart->IIR;
     (void)reg_val;
 
-		/* Configure UART Line */
+    /* Configure UART Line */
     ret = UART_Configure(ucb, uart, cfg);
-    if (ret != DRIVER_ERROR_OK)
+    if(ret != DRIVER_ERROR_OK)
     {
         HAL_UART_Deinit(id);
         return ret;
     }
 
-		/* Set NVIC */
-		NVIC_ClearPendingIRQ(UART_IRQ_NUM(id));
-		NVIC_SetPriority(UART_IRQ_NUM(id), cfg->irq_prio);
-		NVIC_EnableIRQ(UART_IRQ_NUM(id));
+    /* Set NVIC */
+    NVIC_ClearPendingIRQ(UART_IRQ_NUM(id));
+    NVIC_SetPriority(UART_IRQ_NUM(id), cfg->irq_prio);
+    NVIC_EnableIRQ(UART_IRQ_NUM(id));
 
     return ret;
 }
@@ -211,20 +211,20 @@ int32_t HAL_UART_Deinit(enum uart_id id)
 {
     DRIVER_ASSERT(id < UART_ID_MAX);
 
-		/* UART Block Disable */
-		if (id == UART_ID_0)
-		{
-				SCU->PER2 &= ~(1<<12);
-				SCU->PCER2 &= ~(1<<12);
-		}
-		else if(id == UART_ID_1)
-		{
-				SCU->PER2 &= ~(1<<13);
-				SCU->PCER2 &= ~(1<<13);
-		}
+    /* UART Block Disable */
+    if(id == UART_ID_0)
+    {
+        SCU->PER2 &= ~(1 << 12);
+        SCU->PCER2 &= ~(1 << 12);
+    }
+    else if(id == UART_ID_1)
+    {
+        SCU->PER2 &= ~(1 << 13);
+        SCU->PCER2 &= ~(1 << 13);
+    }
 
-		/* Clear NVIC */
-		NVIC_DisableIRQ(UART_IRQ_NUM(id));
+    /* Clear NVIC */
+    NVIC_DisableIRQ(UART_IRQ_NUM(id));
 
     return DRIVER_ERROR_OK;
 }
@@ -240,51 +240,51 @@ int32_t HAL_UART_Transmit(enum uart_id id, uint8_t *out, uint32_t len,
     DRIVER_ASSERT(id < UART_ID_MAX);
     DRIVER_ASSERT(len > 0);
 
-		/* Get Register Name */
+    /* Get Register Name */
     ucb = &g_ucb[id];
     uart = UART_REG(id);
-		dma = (DMA_Type *)(DMA0_BASE + (0x10 * ucb->tx_dma_ch));
+    dma = (DMA_Type *)(DMA0_BASE + (0x10 * ucb->tx_dma_ch));
 
-		/* Check Tx Busy */
-    if (ucb->tx_busy == 1)
+    /* Check Tx Busy */
+    if(ucb->tx_busy == 1)
     {
         return DRIVER_ERROR_BUSY;
     }
 
-		/* Set Tx Parameter */
+    /* Set Tx Parameter */
     ucb->tx_busy = 1;
     ucb->tx_buf = (uint8_t *)out;
     ucb->tx_len = len;
     ucb->tx_count = 0;
 
-		/* BLOCK TX */
-    if (io_type == UART_IO_TYPE_BLOCK)
+    /* BLOCK TX */
+    if(io_type == UART_IO_TYPE_BLOCK)
     {
-        while (ucb->tx_len > ucb->tx_count)
+        while(ucb->tx_len > ucb->tx_count)
         {
             uart->THR = ucb->tx_buf[ucb->tx_count++];
-            while (!(uart->LSR & UART_LINE_STATUS_TX_READY))
+            while(!(uart->LSR & UART_LINE_STATUS_TX_READY))
             {
             }
         }
         ucb->tx_busy = 0;
     }
-		/* NON-BLOCK TX */
+    /* NON-BLOCK TX */
     else
     {
-				// Use Dma Tx
-        if (ucb->tx_dma_enable)
+        // Use Dma Tx
+        if(ucb->tx_dma_enable)
         {
             uart->IER |= (1 << UART_IRQ_TX_DMA_DONE);	// Enable DMA transmit done interrupt
 
             HAL_DMA_Start(ucb->tx_dma_ch, (uint32_t)ucb->tx_buf, (uint32_t)&uart->THR, ucb->tx_len);
-						while(!(dma->SR & (1 << 7)));
-						dma->SR &= ~(1 << 0);
+            while(!(dma->SR & (1 << 7)));
+            dma->SR &= ~(1 << 0);
         }
-				// Use Normal Tx
+        // Use Normal Tx
         else
         {
-            if (uart->LSR & UART_LINE_STATUS_TX_READY)
+            if(uart->LSR & UART_LINE_STATUS_TX_READY)
             {
                 uart->THR = ucb->tx_buf[ucb->tx_count++];
             }
@@ -307,31 +307,31 @@ int32_t HAL_UART_Receive(enum uart_id id, uint8_t *in, uint32_t len,
     DRIVER_ASSERT(id < UART_ID_MAX);
     DRIVER_ASSERT(len > 0);
 
-		/* Get Register Name */
+    /* Get Register Name */
     ucb = &g_ucb[id];
     uart = UART_REG(id);
-		dma = (DMA_Type *)(DMA0_BASE + (0x10 * ucb->tx_dma_ch));
+    dma = (DMA_Type *)(DMA0_BASE + (0x10 * ucb->tx_dma_ch));
 
-		/* Check Rx Busy */
-    if (ucb->rx_busy == 1)
+    /* Check Rx Busy */
+    if(ucb->rx_busy == 1)
     {
         return DRIVER_ERROR_BUSY;
     }
 
-		/* Set Rx Parameter */
+    /* Set Rx Parameter */
     ucb->rx_busy = 1;
     ucb->rx_buf = (uint8_t *)in;
     ucb->rx_len = len;
     ucb->rx_count = 0;
 
-		/* BLOCK RX */
-    if (io_type == UART_IO_TYPE_BLOCK)
+    /* BLOCK RX */
+    if(io_type == UART_IO_TYPE_BLOCK)
     {
-        while (ucb->rx_len > ucb->rx_count)
+        while(ucb->rx_len > ucb->rx_count)
         {
             uint32_t status = 0;
 
-            while (!(uart->LSR & UART_LINE_STATUS_RX_DONE))
+            while(!(uart->LSR & UART_LINE_STATUS_RX_DONE))
             {
             }
 
@@ -339,7 +339,7 @@ int32_t HAL_UART_Receive(enum uart_id id, uint8_t *in, uint32_t len,
             status |= uart->LSR & UART_LINE_STATUS_PARITY_ERROR;
             status |= uart->LSR & UART_LINE_STATUS_OVERRUN_ERROR;
 
-            if (status)
+            if(status)
             {
                 ucb->rx_busy = 0;
                 return DRIVER_ERROR_HW;
@@ -349,19 +349,19 @@ int32_t HAL_UART_Receive(enum uart_id id, uint8_t *in, uint32_t len,
         }
         ucb->rx_busy = 0;
     }
-		/* NON-BLOCK RX */
+    /* NON-BLOCK RX */
     else
     {
-				// Use Dma Rx
-        if (ucb->rx_dma_enable)
+        // Use Dma Rx
+        if(ucb->rx_dma_enable)
         {
             uart->IER |= (1 << UART_IRQ_RX_DMA_DONE);	// Enable DMA receive done interrupt
 
             HAL_DMA_Start(ucb->rx_dma_ch, (uint32_t)&uart->RBR, (uint32_t)ucb->rx_buf, ucb->rx_len);
-						while(!(dma->SR & (1 << 7)));
-						dma->SR &= ~(1 << 0);
+            while(!(dma->SR & (1 << 7)));
+            dma->SR &= ~(1 << 0);
         }
-				// Use Normal Rx
+        // Use Normal Rx
         else
         {
             uart->IER |= (1 << UART_IRQ_RX_AVAIL);
@@ -379,11 +379,11 @@ int32_t HAL_UART_Abort(enum uart_id id)
 
     DRIVER_ASSERT(id < UART_ID_MAX);
 
-		/* Get Register Name */
+    /* Get Register Name */
     ucb = &g_ucb[id];
     uart = UART_REG(id);
 
-		/* Break transmit mode */
+    /* Break transmit mode */
     uart->LCR |= (1 << 6);
     uart->LCR &= ~(1 << 6);
 
@@ -405,9 +405,9 @@ int32_t HAL_UART_SetTransmitDMA(enum uart_id id, enum dma_ch ch, uint8_t enable)
     ucb->tx_dma_enable = enable;
     ucb->tx_dma_ch = ch;
 
-    if (enable)
+    if(enable)
     {
-				/* Set DMA Parameter */
+        /* Set DMA Parameter */
         struct dma_cfg cfg =
         {
             .peri = UART_TX_DMA_PERI(id),
@@ -415,15 +415,15 @@ int32_t HAL_UART_SetTransmitDMA(enum uart_id id, enum dma_ch ch, uint8_t enable)
             .dir = DMA_DIR_MEM_TO_PERI,
         };
 
-				/* Enable DMA Block */
+        /* Enable DMA Block */
         HAL_DMA_Init();
 
-				/* Configure DMA */
+        /* Configure DMA */
         HAL_DMA_Setup(ch, &cfg);
     }
     else
     {
-				/* Clear DMA Parameter */
+        /* Clear DMA Parameter */
         HAL_DMA_Clear(ucb->tx_dma_ch);
     }
 
@@ -442,9 +442,9 @@ int32_t HAL_UART_SetReceiveDMA(enum uart_id id, enum dma_ch ch, uint8_t enable)
     ucb->rx_dma_enable = enable;
     ucb->rx_dma_ch = ch;
 
-    if (enable)
+    if(enable)
     {
-				/* Set DMA Parameter */
+        /* Set DMA Parameter */
         struct dma_cfg cfg =
         {
             .peri = UART_RX_DMA_PERI(id),
@@ -452,15 +452,15 @@ int32_t HAL_UART_SetReceiveDMA(enum uart_id id, enum dma_ch ch, uint8_t enable)
             .dir = DMA_DIR_PERI_TO_MEM,
         };
 
-				/* Enable DMA Block */
+        /* Enable DMA Block */
         HAL_DMA_Init();
 
-				/* Configure DMA */
+        /* Configure DMA */
         HAL_DMA_Setup(ch, &cfg);
     }
     else
     {
-				/* Clear DMA Parameter */
+        /* Clear DMA Parameter */
         HAL_DMA_Clear(ucb->rx_dma_ch);
     }
 
@@ -474,11 +474,11 @@ int32_t HAL_UART_GetBusyStatus(enum uart_id id, uint8_t *busy)
 
     DRIVER_ASSERT(id < UART_ID_MAX);
 
-		/* Get Register Name */
+    /* Get Register Name */
     uart = UART_REG(id);
 
-		/* Check Transmit register is empty(TEMT) */
-    if (uart->LSR & UART_LINE_STATUS_TX_EMPTY)
+    /* Check Transmit register is empty(TEMT) */
+    if(uart->LSR & UART_LINE_STATUS_TX_EMPTY)
     {
         *busy = 0;
     }
@@ -497,7 +497,7 @@ int32_t HAL_UART_GetLineStatus(enum uart_id id, uint8_t *status)
 
     DRIVER_ASSERT(id < UART_ID_MAX);
 
-		/* Get Register Name */
+    /* Get Register Name */
     uart = UART_REG(id);
 
     *status = (uart->LSR & 0x7F);
@@ -513,7 +513,7 @@ int32_t HAL_UART_SetIFDelay(enum uart_id id, uint8_t delay)
     DRIVER_ASSERT(id < UART_ID_MAX);
     DRIVER_ASSERT(delay <= 7);
 
-		/* Get Register Name */
+    /* Get Register Name */
     uart = UART_REG(id);
 
     uart->IDTR = delay;
@@ -529,10 +529,10 @@ int32_t HAL_UART_SetIRQ(enum uart_id id, enum uart_irq_type type, uint8_t enable
 
     DRIVER_ASSERT(id < UART_ID_MAX);
 
-		/* Get Register Name */
+    /* Get Register Name */
     uart = UART_REG(id);
 
-    switch (type)
+    switch(type)
     {
         case UART_IRQ_RX_AVAIL:
             reg_val = (1 << UART_IRQ_RX_AVAIL);
@@ -556,7 +556,7 @@ int32_t HAL_UART_SetIRQ(enum uart_id id, enum uart_irq_type type, uint8_t enable
             return DRIVER_ERROR_PARAMETER;
     }
 
-    if (enable)
+    if(enable)
     {
         uart->IER |= reg_val;
     }
@@ -579,33 +579,33 @@ static void UART_IRQHandler(enum uart_id id)
     volatile uint32_t event = 0;
     uint32_t tmp;
 
-		/* Get Register Name */
+    /* Get Register Name */
     ucb = &g_ucb[id];
     uart = UART_REG(id);
 
-		ier = uart->IER;
+    ier = uart->IER;
     int_status = uart->IIR;
 
-		/* Line Error Interrupt */
-    if ((int_status & UART_IIR_RX_LINE_ERROR) == UART_IIR_RX_LINE_ERROR)
+    /* Line Error Interrupt */
+    if((int_status & UART_IIR_RX_LINE_ERROR) == UART_IIR_RX_LINE_ERROR)
     {
         volatile uint8_t reg_val;
 
         event |= UART_EVENT_LINE_ERROR;
         line_status = uart->LSR;
-        if (line_status & UART_LINE_STATUS_BREAK)
+        if(line_status & UART_LINE_STATUS_BREAK)
         {
             event |= UART_EVENT_BREAK_ERROR;
         }
-        if (line_status & UART_LINE_STATUS_FRAME_ERROR)
+        if(line_status & UART_LINE_STATUS_FRAME_ERROR)
         {
             event |= UART_EVENT_FRAME_ERROR;
         }
-        if (line_status & UART_LINE_STATUS_PARITY_ERROR)
+        if(line_status & UART_LINE_STATUS_PARITY_ERROR)
         {
             event |= UART_EVENT_PARITY_ERROR;
         }
-        if (line_status & UART_LINE_STATUS_OVERRUN_ERROR)
+        if(line_status & UART_LINE_STATUS_OVERRUN_ERROR)
         {
             event |= UART_EVENT_OVERFLOW_ERROR;
         }
@@ -616,22 +616,22 @@ static void UART_IRQHandler(enum uart_id id)
     }
     else
     {
-				/* RX DMA Interrupt */
-        if ((ier & (1 << UART_IRQ_RX_DMA_DONE)) == (1 << UART_IRQ_RX_DMA_DONE))
+        /* RX DMA Interrupt */
+        if((ier & (1 << UART_IRQ_RX_DMA_DONE)) == (1 << UART_IRQ_RX_DMA_DONE))
         {
             ucb->rx_busy = 0;
-						ucb->rx_dma_enable = 0;
+            ucb->rx_dma_enable = 0;
             uart->IER &= ~(1 << UART_IRQ_RX_DMA_DONE);
             event |= UART_EVENT_RECEIVE_DONE;
         }
-				/* RX Interrupt */
-        else if (int_status & UART_IIR_RX_DATA_AVAIL)
+        /* RX Interrupt */
+        else if(int_status & UART_IIR_RX_DATA_AVAIL)
         {
             tmp = uart->RBR;
             ucb->rx_buf[ucb->rx_count] = tmp;
- 
+
             ucb->rx_count++;
-            if (ucb->rx_len == ucb->rx_count)
+            if(ucb->rx_len == ucb->rx_count)
             {
                 ucb->rx_busy = 0;
                 uart->IER &= ~(1 << UART_IRQ_RX_AVAIL);
@@ -639,18 +639,18 @@ static void UART_IRQHandler(enum uart_id id)
             }
         }
 
-				/* TX DMA Interrupt */
-        if ((ier & (1 << UART_IRQ_TX_DMA_DONE)) == (1 << UART_IRQ_TX_DMA_DONE))
+        /* TX DMA Interrupt */
+        if((ier & (1 << UART_IRQ_TX_DMA_DONE)) == (1 << UART_IRQ_TX_DMA_DONE))
         {
             ucb->tx_busy = 0;
-						ucb->tx_dma_enable = 0;
+            ucb->tx_dma_enable = 0;
             uart->IER &= ~(1 << UART_IRQ_TX_DMA_DONE);
             event |= UART_EVENT_TRANSMIT_DONE;
         }
-				/* TX Interrupt */
-        else if (int_status & UART_IIR_TX_HOLD_EMPTY)
+        /* TX Interrupt */
+        else if(int_status & UART_IIR_TX_HOLD_EMPTY)
         {
-            if (ucb->tx_len != ucb->tx_count)
+            if(ucb->tx_len != ucb->tx_count)
             {
                 uart->THR = ucb->tx_buf[ucb->tx_count++];
             }
@@ -663,8 +663,8 @@ static void UART_IRQHandler(enum uart_id id)
         }
     }
 
-		/* Callback function */
-    if (ucb->handler && event)
+    /* Callback function */
+    if(ucb->handler && event)
     {
         ucb->handler(event, ucb->context);
     }

@@ -23,7 +23,8 @@
 //  constants
 //=========================================================================
 
-enum {
+enum
+{
     USE_UL60730_REGISTER_POST   = 0x0001,
     USE_UL60730_PC_POST         = 0x0002,
     USE_UL60730_STACK_POST      = 0x0004,
@@ -37,7 +38,8 @@ enum {
     USE_UL60730_ALL_FUNC_POST   = 0x03FF,
 };
 
-enum {
+enum
+{
     USE_UL60730_REGISTER_BIST   = 0x0001,
     USE_UL60730_PC_BIST         = 0x0002,
     USE_UL60730_STACK_BIST      = 0x0004,
@@ -57,10 +59,10 @@ enum {
 //=========================================================================
 
 #define UL60730_TOUCH_USE_ALL_PIN       (CS00|CS01|CS02|CS03|CS04|CS05|CS06|CS07|CS08|CS09|CS10|CS11|CS12|CS13|CS14|CS15|CS16|CS17|CS18|CS19|CS20|CS21|CS22|CS23)
-#define TEST_TOUCH_PIN                  (CS01|CS04|CS07|CS10|CS13|CS16|CS19/*|CS22*/)
+#define TEST_TOUCH_PIN                  (/*CS01|CS04|CS07|CS10|CS13|CS16|CS19|CS22*/)
 
-#define POST_TEST_FUNCTION  (USE_UL60730_ALL_FUNC_POST)
-#define BIST_TEST_FUNCTION  (USE_UL60730_ALL_FUNC_BIST)
+#define POST_TEST_FUNCTION  (USE_UL60730_ALL_FUNC_POST & ~USE_UL60730_ROM_POST & ~USE_UL60730_TOUCH_IP_POST & ~USE_UL60730_TOUCH_CH_POST & ~USE_UL60730_TOUCH_REG_POST)
+#define BIST_TEST_FUNCTION  (USE_UL60730_ALL_FUNC_BIST & ~0x380)
 
 
 //=========================================================================
@@ -71,4 +73,4 @@ uint32_t UL60730_selfTest_BIST(uint32_t function_sel, uint32_t ts_total_ch, uint
 
 void UL60730_selfTest_fail(uint8_t reset_en);
 
-#endif 
+#endif

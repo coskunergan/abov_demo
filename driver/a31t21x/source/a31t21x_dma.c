@@ -31,12 +31,12 @@ static uint8_t g_dma_setup[DMA_ID_MAX];
 //////////////////////////////////////////////////////////////////////////////////////
 int32_t HAL_DMA_Init(void)
 {
-    if (g_dma_ref_count == DMA_ID_MAX)
+    if(g_dma_ref_count == DMA_ID_MAX)
     {
         return DRIVER_ERROR_NO_RESOURCE;
     }
 
-    if (g_dma_ref_count == 0)
+    if(g_dma_ref_count == 0)
     {
         SCU->PER1 &= ~(1UL << 4);
         SCU->PCER1 &= ~(1UL << 4);
@@ -53,14 +53,14 @@ int32_t HAL_DMA_Init(void)
 //////////////////////////////////////////////////////////////////////////////////////
 int32_t HAL_DMA_Deinit(void)
 {
-    if (g_dma_ref_count == 0)
+    if(g_dma_ref_count == 0)
     {
         return DRIVER_ERROR_NO_RESOURCE;
     }
 
     g_dma_ref_count--;
 
-    if (g_dma_ref_count == 0)
+    if(g_dma_ref_count == 0)
     {
         SCU->PER1 &= ~(1UL << 4);
         SCU->PCER1 &= ~(1UL << 4);
@@ -76,15 +76,15 @@ int32_t HAL_DMA_Setup(enum dma_ch ch, struct dma_cfg *cfg)
 
     DRIVER_ASSERT(ch < DMA_ID_MAX);
 
-    if (g_dma_setup[ch] != 0)
+    if(g_dma_setup[ch] != 0)
     {
         return DRIVER_ERROR_BUSY;
     }
 
-		/* Get Register Name */
+    /* Get Register Name */
     reg = DMA_REG(ch);
 
-		/* Configure DMA */
+    /* Configure DMA */
     reg->CR = 0;
     reg->CR = ((cfg->peri << 8) & (0x0F << 8)) |
               ((cfg->size << 2) & (0x03 << 2)) |
@@ -113,27 +113,27 @@ int32_t HAL_DMA_Start(enum dma_ch ch, uint32_t src, uint32_t dst, uint32_t len)
     DRIVER_ASSERT(ch < DMA_ID_MAX);
     DRIVER_ASSERT(((len << 16) & ~(0xfff << 16)) == 0);
 
-		/* Get Register Name */
+    /* Get Register Name */
     reg = DMA_REG(ch);
 
-		/* Configure DMA bus transfer size */
+    /* Configure DMA bus transfer size */
     reg->CR &= ~(0xfff << 16);
     reg->CR |= (len << 16);
 
-		/* DMA TX */
-    if (((reg->CR & 0x02) >> 1) == DMA_DIR_MEM_TO_PERI)
+    /* DMA TX */
+    if(((reg->CR & 0x02) >> 1) == DMA_DIR_MEM_TO_PERI)
     {
         reg->PAR = dst;
         reg->MAR = src;
     }
-		/* DMA RX */
+    /* DMA RX */
     else
     {
         reg->PAR = src;
         reg->MAR = dst;
     }
 
-		/* DMA Start */
+    /* DMA Start */
     reg->SR |= (1 << 0);
 
     return DRIVER_ERROR_OK;
@@ -146,10 +146,10 @@ int32_t HAL_DMA_Stop(enum dma_ch id)
 
     DRIVER_ASSERT(id < DMA_ID_MAX);
 
-		/* Get Register Name */		
+    /* Get Register Name */
     reg = DMA_REG(id);
 
-		/* DMA Disable */
+    /* DMA Disable */
     reg->SR &= ~(1 << 0);
 
     return DRIVER_ERROR_OK;

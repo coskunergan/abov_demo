@@ -43,27 +43,30 @@ typedef enum
 {
     LED_STATE_INIT_IO = 0x00,
     LED_STATE_INIT_REG,
-    LED_STATE_LED_RENEW,    
-}LED_state;
+    LED_STATE_LED_RENEW,
+} LED_state;
 
-enum{
+enum
+{
     LED_CURRENT_8mA     = 0,
     LED_CURRENT_13mA    = 1,
     LED_CURRENT_22mA    = 2,
     LED_CURRENT_26mA    = 3,
 };
 
-typedef struct {
+typedef struct
+{
     uint16_t com_sel;
     uint16_t seg_sel;
-    uint8_t com_cnt; 
+    uint8_t com_cnt;
     uint8_t slot_ms;
     uint8_t period;
-    struct{
-        uint8_t seg_current :2;
-        uint8_t op_mode :3;
-        uint8_t rsrvd   :3;
-    }flag;
+    struct
+    {
+        uint8_t seg_current : 2;
+        uint8_t op_mode : 3;
+        uint8_t rsrvd   : 3;
+    } flag;
 } str_ledx;
 
 
