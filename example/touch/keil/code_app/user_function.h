@@ -349,7 +349,7 @@ typedef struct
     UART DEBUG Parameter
 *************************/
 #if (UART_DEBUG_EN == 1)
-#define UART_BAUDRATE           115200
+#define UART_BAUDRATE           9600
 #endif
 
 #if (I2C_DEBUG_EN == 1)

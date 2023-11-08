@@ -12,6 +12,7 @@
 #include "user_timer.h"
 #include "user_function.h"
 #include "user_led.h"
+#include "touch_lib.h"
 
 /** *******************************************************************
  * @brief       When the LED is in the inactive state, it sets the SEG/
@@ -42,33 +43,44 @@ void LED_Init_IO(void)
 void User_Led_Do_Task(void)
 {
     static User_LED_state state = USER_LED_STATE_INIT_IO;
-    static uint8_t led_state = 0;
+
     switch(state)
     {
         case USER_LED_STATE_INIT_IO:
             LED_Init_IO();
             state = USER_LED_STATE_LED_RENEW;
-            UT_Set_Timer(UT_7, 500);
+            UT_Set_Timer(UT_7, 2000);
             break;
         case USER_LED_STATE_LED_RENEW:
             if(UT_Is_Expired(UT_7))
             {
-                UT_Set_Timer(UT_7, 500);
-                if(led_state)
+                UT_Set_Timer(UT_7, 100);
+
+                HAL_GPIO_ClearPin(PORTE, PIN7);
+
+                HAL_GPIO_ClearPin(PORTE, PIN4);
+            }
+            else
+            {
+                HAL_GPIO_SetPin(PORTE, PIN7);
+                HAL_GPIO_SetPin(PORTE, PIN4);
+                if(ts.detect_key == CS01)
                 {
-                    HAL_GPIO_SetPin(PORTE, PIN4);
+                    HAL_GPIO_ClearPin(PORTE, PIN5);
+                }
+                else
+                {
                     HAL_GPIO_SetPin(PORTE, PIN5);
+                }
+                if(ts.detect_key == CS00)
+                {
                     HAL_GPIO_ClearPin(PORTE, PIN6);
-                    HAL_GPIO_ClearPin(PORTE, PIN7);
                 }
                 else
                 {
                     HAL_GPIO_SetPin(PORTE, PIN6);
-                    HAL_GPIO_SetPin(PORTE, PIN7);
-                    HAL_GPIO_ClearPin(PORTE, PIN4);
-                    HAL_GPIO_ClearPin(PORTE, PIN5);
                 }
-                led_state = !led_state;
+
             }
             break;
         default:

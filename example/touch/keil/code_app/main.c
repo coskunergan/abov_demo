@@ -219,7 +219,7 @@ int main(void)
     Init_User_Function();
 
 #if (UL60730_SELF_TEST_EN == 1)
-    user.ul60730_post_result = UL60730_selfTest_POST(POST_TEST_FUNCTION, ts.actv_ch_bit, 0);
+    user.ul60730_post_result = UL60730_selfTest_POST(POST_TEST_FUNCTION, ts.actv_ch_bit, 1);
 #endif
 
     __enable_irq();                             /* Global Interrupt Enable */
@@ -288,7 +288,7 @@ int main(void)
                 TS(SFR_TS_CON) = 0;
             }
 
-            user.ul60730_bist_result = UL60730_selfTest_BIST(ul_test_func, ts.actv_ch_bit, 0);
+            user.ul60730_bist_result = UL60730_selfTest_BIST(ul_test_func, ts.actv_ch_bit, 1);
 
             if((ul_test_func & POST_TEST_FUNCTION) && (ul_test_func == USE_UL60730_TOUCH_IP_BIST)
                     || (ul_test_func & POST_TEST_FUNCTION) && (ul_test_func == USE_UL60730_TOUCH_CH_BIST)
@@ -301,12 +301,12 @@ int main(void)
                 }
             }
 
-            //ul_test_func = (ul_test_func << 1);
+            ul_test_func = (ul_test_func << 1);
 
-            //if(ul_test_func > USE_UL60730_TOUCH_REG_BIST)
-            //{
-            //   ul_test_func = USE_UL60730_REGISTER_BIST;
-            //}
+            if(ul_test_func > USE_UL60730_TOUCH_REG_BIST)
+            {
+                ul_test_func = USE_UL60730_REGISTER_BIST;
+            }
         }
 #endif
 

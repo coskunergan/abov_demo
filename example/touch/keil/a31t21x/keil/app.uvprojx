@@ -337,7 +337,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>A31T216 KEIL_CC</Define>
+              <Define>A31T214 KEIL_CC</Define>
               <Undefine></Undefine>
               <IncludePath>..\..\..\..\..\core\device\a31t21x\include;..\..\..\..\..\driver\a31t21x\include;..\..\code_app\library\header;..\..\common;..\..\..\..\..\core\cmsis\include;..\..\code_app,..\..\..\..\..\library\ul60730\library\include,..\..\..\..\..\library\ul60730\example</IncludePath>
             </VariousControls>

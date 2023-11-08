@@ -173,14 +173,14 @@ void DBG_Init_UART(void)
     struct uart_cfg cfg;
 
     /* Configure UART TXD pin to be used */
-    HAL_GPIO_SetFunction(PORTF, PIN4, Pn_MUX_AF1);
-    HAL_GPIO_SetMode(PORTF, PIN4, GPIO_MODE_FUNC);
-    HAL_GPIO_SetPull(PORTF, PIN4, GPIO_PULL_UP);
+    HAL_GPIO_SetFunction(PORTB, PIN10, Pn_MUX_AF1);
+    HAL_GPIO_SetMode(PORTB, PIN10, GPIO_MODE_FUNC);
+    HAL_GPIO_SetPull(PORTB, PIN10, GPIO_PULL_UP);
 
     /* Configure UART RXD pin to be used */
-    HAL_GPIO_SetFunction(PORTF, PIN5, Pn_MUX_AF1);
-    HAL_GPIO_SetMode(PORTF, PIN5, GPIO_MODE_FUNC);
-    HAL_GPIO_SetPull(PORTF, PIN5, GPIO_PULL_UP);
+    HAL_GPIO_SetFunction(PORTB, PIN11, Pn_MUX_AF1);
+    HAL_GPIO_SetMode(PORTB, PIN11, GPIO_MODE_FUNC);
+    HAL_GPIO_SetPull(PORTB, PIN11, GPIO_PULL_UP);
 
     cfg.baudrate = dbg.baud;
     cfg.data_bit = UART_DATA_BIT_8,

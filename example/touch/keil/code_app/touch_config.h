@@ -27,23 +27,23 @@
 #define CS00_USE    0
 #define CS01_USE    1
 #define CS02_USE    0
-#define CS03_USE    0
-#define CS04_USE    1
+#define CS03_USE    1
+#define CS04_USE    0
 #define CS05_USE    0
 #define CS06_USE    0
-#define CS07_USE    1
+#define CS07_USE    0
 #define CS08_USE    0
 #define CS09_USE    0
-#define CS10_USE    1
+#define CS10_USE    0
 #define CS11_USE    0
 #define CS12_USE    0
-#define CS13_USE    1
+#define CS13_USE    0
 #define CS14_USE    0
 #define CS15_USE    0
-#define CS16_USE    1
+#define CS16_USE    0
 #define CS17_USE    0
 #define CS18_USE    0
-#define CS19_USE    1
+#define CS19_USE    0
 #define CS20_USE    0
 #define CS21_USE    0
 #define CS22_USE    0   // not use
@@ -89,30 +89,30 @@
 
 /****************************************************************************************************************************************/
 
-#define MESH_SHIELD_EN      1
+#define MESH_SHIELD_EN      0
 
-#define CH_SHIELD_EN        1
+#define CH_SHIELD_EN        0
 
 #define CH_SHIELD_CS00      0
-#define CH_SHIELD_CS01      1
+#define CH_SHIELD_CS01      0
 #define CH_SHIELD_CS02      0
 #define CH_SHIELD_CS03      0
-#define CH_SHIELD_CS04      1
+#define CH_SHIELD_CS04      0
 #define CH_SHIELD_CS05      0
 #define CH_SHIELD_CS06      0
-#define CH_SHIELD_CS07      1
+#define CH_SHIELD_CS07      0
 #define CH_SHIELD_CS08      0
 #define CH_SHIELD_CS09      0
-#define CH_SHIELD_CS10      1
+#define CH_SHIELD_CS10      0
 #define CH_SHIELD_CS11      0
 #define CH_SHIELD_CS12      0
-#define CH_SHIELD_CS13      1
+#define CH_SHIELD_CS13      0
 #define CH_SHIELD_CS14      0
 #define CH_SHIELD_CS15      0
-#define CH_SHIELD_CS16      1
+#define CH_SHIELD_CS16      0
 #define CH_SHIELD_CS17      0
 #define CH_SHIELD_CS18      0
-#define CH_SHIELD_CS19      1
+#define CH_SHIELD_CS19      0
 #define CH_SHIELD_CS20      0
 #define CH_SHIELD_CS21      0
 #define CH_SHIELD_CS22      0
@@ -258,13 +258,13 @@
 #define TOUCH_LPF_R_CH21        SERIAL_REGISTER_100K
 #define TOUCH_LPF_R_CH23        SERIAL_REGISTER_100K
 
-#define THD_DETECT_CH00         255
-#define THD_DETECT_CH01         165
-#define THD_DETECT_CH02         250
-#define THD_DETECT_CH03         260
-#define THD_DETECT_CH04         150
-#define THD_DETECT_CH05         165
-#define THD_DETECT_CH06         110
+#define THD_DETECT_CH00         100
+#define THD_DETECT_CH01         100
+#define THD_DETECT_CH02         100
+#define THD_DETECT_CH03         100
+#define THD_DETECT_CH04         100
+#define THD_DETECT_CH05         100
+#define THD_DETECT_CH06         100
 #define THD_DETECT_CH07         100
 #define THD_DETECT_CH08         100
 #define THD_DETECT_CH09         100

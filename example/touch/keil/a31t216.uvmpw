@@ -13,9 +13,4 @@
     <NodeIsExpanded>1</NodeIsExpanded>
   </project>
 
-  <project>
-    <PathAndName>.\a31t21x_lib\keil\lib.uvprojx</PathAndName>
-    <NodeIsExpanded>1</NodeIsExpanded>
-  </project>
-
 </ProjectWorkspace>
