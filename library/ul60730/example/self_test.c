@@ -23,7 +23,7 @@
 #if defined(A31T216)    	                        /* A31T216 */
 const uint32_t UL60730_checksum __attribute__((at(0x0003FFFC))) = 0xF0AC2BF3;
 #elif defined(A31T214)  	/* A31T214 */
-const uint32_t UL60730_checksum __attribute__((at(0x0001FFFC))) = 0xBBF88890;
+const uint32_t UL60730_checksum __attribute__((at(0x0001FFFC))) = 0x65FFE8BD;
 #endif
 #endif
 
