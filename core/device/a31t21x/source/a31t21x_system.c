@@ -23,32 +23,32 @@ uint32_t SystemDelayCount;
 
 void SystemInit(void)
 {
-	/* Disable Global Interrupt */
-	__disable_irq();
+    /* Disable Global Interrupt */
+    __disable_irq();
 
-	/* WDT Disable */
-	WDT->CR = (0x5A69<<16)
-		|(0x25<<10)
-		|(0x1A<<4);
+    /* WDT Disable */
+    WDT->CR = (0x5A69 << 16)
+              | (0x25 << 10)
+              | (0x1A << 4);
 
-	/* GPIO Access Enable */
-	PORTEN->EN = 0x15;
-	PORTEN->EN = 0x51;
+    /* GPIO Access Enable */
+    PORTEN->EN = 0x15;
+    PORTEN->EN = 0x51;
 
-	/* Flash Access Time Configure */
-	FMC->MR = 0x81;
-	FMC->MR = 0x28;
-	FMC->CFG = (0x7858 << 16) | (3 << 8);		// Flash Access in 4 cycles (3-wait)
-	FMC->MR = 0;
+    /* Flash Access Time Configure */
+    FMC->MR = 0x81;
+    FMC->MR = 0x28;
+    FMC->CFG = (0x7858 << 16) | (3 << 8);		// Flash Access in 4 cycles (3-wait)
+    FMC->MR = 0;
 }
 
 void SystemDelay(uint32_t ms)
 {
-	uint32_t i;
+    uint32_t i;
 
-	for(i=0; i<(SystemDelayCount*ms); i++)
-	{
-		__NOP();
-	}
+    for(i = 0; i < (SystemDelayCount * ms); i++)
+    {
+        __NOP();
+    }
 }
 

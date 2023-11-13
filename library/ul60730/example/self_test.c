@@ -21,19 +21,159 @@
 
 #ifdef KEIL_CC          	                        /* KEIL Compiler */
 #if defined(A31T216)    	                        /* A31T216 */
-const uint32_t UL60730_checksum __attribute__((at(0x0003FFFC))) = 0xF0AC2BF3;
+const uint32_t UL60730_checksum __attribute__((at(0x0003FFFC))) = 0x08E25451;
+#define UL60730_checksum_addr  ((uint32_t *) 0x0003FFFC)
 #elif defined(A31T214)  	/* A31T214 */
-const uint32_t UL60730_checksum __attribute__((at(0x0001FFFC))) = 0x65FFE8BD;
+const uint32_t UL60730_checksum __attribute__((at(0x0001FFFC))) = 0xBB5EECA9;
+#define UL60730_checksum_addr  ((uint32_t *) 0x0001FFFC)
 #endif
 #endif
 
 #ifdef IAR_CC                                       /* IAR Compiler */
 #if defined(A31T216) 		                        /* A31T216 */
 const uint32_t UL60730_checksum @ 0x0003FFFC = 0xAD4CD400;
+#define UL60730_checksum_addr  ((uint32_t *) 0x0003FFFC)
 #elif defined(A31T214) 	                            /* A31T214 */
 const uint32_t UL60730_checksum @ 0x0001FFFC = 0x1301FC7A;
+#define UL60730_checksum_addr  ((uint32_t *) 0x0001FFFC)
 #endif
 #endif
+
+
+/**
+***************************************************************************************************************
+*
+*                                       USER FUNCTION
+*
+***************************************************************************************************************/
+
+#ifdef A31T216
+#define USER1_ROM_START         (0x00000000)        /* USER1 start address */
+#define USER1_ROM_END           (0x00019FFF)        /* USER1 end address */
+#define USER1_ROM_LEN           (0x0001A000)        /* USER1 length */
+
+#define PCAAAA_ROM_START        (0x0001AAA8)        /* PCAAAA start address */
+#define PCAAAA_ROM_END          (0x0001AAAF)        /* PCAAAA end address */
+#define PCAAAA_ROM_LEN          (0x00000008)        /* PCAAAA length */
+
+#define USER2_ROM_START         (0x0001B000)        /* USER2 start address */
+#define USER2_ROM_END           (0x00024FFF)        /* USER2 end address */
+#define USER2_ROM_LEN           (0x0000A000)        /* USER2 length */
+
+#define PC5555_ROM_START        (0x00025554)        /* PC5555 start address */
+#define PC5555_ROM_END          (0x0002555B)        /* PC5555 end address */
+#define PC5555_ROM_LEN          (0x00000008)        /* PC5555 length */
+
+#define USER3_ROM_START         (0x00026000)        /* USER3 start address */
+#define USER3_ROM_END           (0x0003BFFF)        /* USER3 end address */
+#define USER3_ROM_LEN           (0x00016000)        /* USER3 length */
+
+#define CLASSB_ROM_START        (0x0003C000)        /* CLASSB start address */
+#define CLASSB_ROM_END          (0x0003EFFF)        /* CLASSB end address */
+#define CLASSB_ROM_LEN          (0x00003000)        /* CLASSB length */
+
+#define CRC32_CHECK_LEN         (0x00000004)        /* ROM CRC len */
+
+#else   // A31T214
+#define USER1_ROM_START         (0x00000000)        /* USER1 start address */
+#define USER1_ROM_END           (0x00009FFF)        /* USER1 end address */
+#define USER1_ROM_LEN           (0x0000A000)        /* USER1 length */
+
+#define PCAAAA_ROM_START        (0x0000AAA8)        /* PCAAAA start address */
+#define PCAAAA_ROM_END          (0x0000AAAF)        /* PCAAAA end address */
+#define PCAAAA_ROM_LEN          (0x00000008)        /* PCAAAA length */
+
+#define USER2_ROM_START         (0x0000B000)        /* USER2 start address */
+#define USER2_ROM_END           (0x00014FFF)        /* USER2 end address */
+#define USER2_ROM_LEN           (0x0000A000)        /* USER2 length */
+
+#define PC5555_ROM_START        (0x00015554)        /* PC5555 start address */
+#define PC5555_ROM_END          (0x0001555B)        /* PC5555 end address */
+#define PC5555_ROM_LEN          (0x00000008)        /* PC5555 length */
+
+#define USER3_ROM_START         (0x00016000)        /* USER3 start address */
+#define USER3_ROM_END           (0x0001BFFF)        /* USER3 end address */
+#define USER3_ROM_LEN           (0x00006000)        /* USER3 length */
+
+#define CLASSB_ROM_START        (0x0001C000)        /* CLASSB start address */
+#define CLASSB_ROM_END          (0x0001EFFF)        /* CLASSB end address */
+#define CLASSB_ROM_LEN          (0x00003000)        /* CLASSB length */
+
+#define CRC32_CHECK_LEN         (0x00000004)        /* ROM CRC len */
+#endif
+
+
+uint32_t UL60730_rom_post_user(void)
+{
+    uint32_t CRC32_rom = 0;
+
+    /* Set rom crc value */
+    UL60730_g.rom_cal_temp = 0UL;
+
+    /* Set rom start addres */
+    UL60730_g.rom_check_addr = USER1_ROM_START;
+
+    /* Check rom-crc */
+    CRC32_rom = UL60730_CRC32Gen(0x00000000, (uint8_t *)USER1_ROM_START, USER1_ROM_LEN);
+    CRC32_rom = UL60730_CRC32Gen(CRC32_rom, (uint8_t *)USER2_ROM_START, USER2_ROM_LEN);
+    CRC32_rom = UL60730_CRC32Gen(CRC32_rom, (uint8_t *)USER3_ROM_START, USER3_ROM_LEN);
+
+    CRC32_rom = UL60730_CRC32Gen(CRC32_rom, (uint8_t *)CLASSB_ROM_START, CLASSB_ROM_LEN);
+    CRC32_rom = UL60730_CRC32Gen(CRC32_rom, (uint8_t *)PC5555_ROM_START, PC5555_ROM_LEN);
+    CRC32_rom = UL60730_CRC32Gen(CRC32_rom, (uint8_t *)PCAAAA_ROM_START, PCAAAA_ROM_LEN);
+
+    UL60730_g.rom_check_target = *UL60730_checksum_addr;
+    UL60730_g.rom_check_result = CRC32_rom;
+
+    if(CRC32_rom != *UL60730_checksum_addr)
+    {
+        return UL60730_ROM_POST_FAIL;
+    }
+    else
+    {
+        return UL60730_ROM_POST_OK;
+    }
+}
+
+
+uint32_t UL60730_rom_bist_user(void)
+{
+    /* Check selfTest count */
+    UL60730_g.rom_cal_temp = UL60730_CheckCRC32_run(UL60730_g.rom_cal_temp, UL60730_g.rom_check_addr, CRC32_CHECK_LEN);     /*crc32 rom */
+    UL60730_g.rom_check_addr += CRC32_CHECK_LEN;
+
+    if(UL60730_g.rom_check_addr >= CLASSB_ROM_END)
+    {
+        UL60730_g.rom_cal_temp = UL60730_CRC32Gen(UL60730_g.rom_cal_temp, (uint8_t *)PC5555_ROM_START, PC5555_ROM_LEN);   /*PC5555*/
+        UL60730_g.rom_cal_temp = UL60730_CRC32Gen(UL60730_g.rom_cal_temp, (uint8_t *)PCAAAA_ROM_START, PCAAAA_ROM_LEN);   /*PCAAAA*/
+
+        UL60730_g.rom_check_target = *UL60730_checksum_addr;
+        UL60730_g.rom_check_result = UL60730_g.rom_cal_temp;
+
+        if(UL60730_g.rom_cal_temp != *UL60730_checksum_addr)       /* crc32 value */
+        {
+            return UL60730_ROM_BIST_FAIL;
+        }
+
+        UL60730_g.rom_cal_temp = 0UL;                               /* rom crc value init */
+        UL60730_g.rom_check_addr = USER1_ROM_START;                  /* rom crc address init */
+    }
+    else if((UL60730_g.rom_check_addr >= USER3_ROM_END) && (UL60730_g.rom_check_addr < (USER3_ROM_END + CRC32_CHECK_LEN)))
+    {
+        UL60730_g.rom_check_addr = CLASSB_ROM_START;
+    }
+    else if((UL60730_g.rom_check_addr >= USER2_ROM_END) && (UL60730_g.rom_check_addr < (USER2_ROM_END + CRC32_CHECK_LEN)))
+    {
+        UL60730_g.rom_check_addr = USER3_ROM_START;
+    }
+    else if((UL60730_g.rom_check_addr >= USER1_ROM_END) && (UL60730_g.rom_check_addr < (USER1_ROM_END + CRC32_CHECK_LEN)))
+    {
+        UL60730_g.rom_check_addr = USER2_ROM_START;
+    }
+
+    return UL60730_ROM_BIST_OK;
+}
+
 
 /**********************************************************************
  * @brief       UL60730 Power on Self Test
@@ -161,7 +301,11 @@ uint32_t UL60730_selfTest_POST(uint32_t function_sel, uint32_t ts_total_ch, uint
         LOG("USE_UL60730_ROM_POST \t\t : ");
 #endif
 
-        check_result = UL60730_rom_post(UL60730_checksum);
+#if 0
+        check_result = UL60730_rom_post((uint32_t *)UL60730_checksum_addr);
+#else
+        check_result = UL60730_rom_post_user();
+#endif
 
         if(check_result != UL60730_ROM_POST_OK)
         {
@@ -385,7 +529,11 @@ uint32_t UL60730_selfTest_BIST(uint32_t function_sel, uint32_t ts_total_ch, uint
 
     if(function_sel & USE_UL60730_ROM_BIST)
     {
+#if 0
         check_result = UL60730_rom_bist(UL60730_checksum);
+#else
+        check_result = UL60730_rom_bist_user();
+#endif
         if(check_result != UL60730_ROM_BIST_OK)
         {
             UL60730_selfTest_fail(reset_en);
