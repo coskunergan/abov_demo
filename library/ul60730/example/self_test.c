@@ -24,7 +24,7 @@
 const uint32_t UL60730_checksum __attribute__((at(0x0003FFFC))) = 0x08E25451;
 #define UL60730_checksum_addr  ((uint32_t *) 0x0003FFFC)
 #elif defined(A31T214)  	/* A31T214 */
-const uint32_t UL60730_checksum __attribute__((at(0x0001FFFC))) = 0xBB5EECA9;
+const uint32_t UL60730_checksum __attribute__((at(0x0001FFFC))) = 0x4897A11B;
 #define UL60730_checksum_addr  ((uint32_t *) 0x0001FFFC)
 #endif
 #endif
